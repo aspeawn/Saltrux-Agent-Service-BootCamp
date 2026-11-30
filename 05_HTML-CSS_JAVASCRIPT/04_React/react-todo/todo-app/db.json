@@ -1,0 +1,16 @@
+{
+  "todos": [
+    {
+      "id": "1",
+      "title": "React 19 공부하기",
+      "description": "",
+      "completed": false
+    },
+    {
+      "id": "2",
+      "title": "Zustand 스토어 설계",
+      "description": "status 기반으로 모델링",
+      "completed": true
+    }
+  ]
+}
