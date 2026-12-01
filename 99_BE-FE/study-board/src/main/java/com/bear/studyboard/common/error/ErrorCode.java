@@ -16,8 +16,10 @@ public enum ErrorCode {
     MEMBER_WITHDRAWN(HttpStatus.CONFLICT, "탈퇴한 회원입니다."),
     POST_NOT_FOUND(HttpStatus.NOT_FOUND, "게시글을 찾을 수 없습니다."),
     CATEGORY_NOT_FOUND(HttpStatus.NOT_FOUND, "카테고리를 찾을 수 없습니다."),
+    CATEGORY_NAME_DUPLICATE(HttpStatus.CONFLICT, "이미 있는 카테고리 이름입니다."),
     COMMENT_NOT_FOUND(HttpStatus.NOT_FOUND, "댓글을 찾을 수 없습니다."),
     QUIZ_NOT_FOUND(HttpStatus.NOT_FOUND, "문제를 찾을 수 없습니다."),
+    POST_CHANGED_DURING_SUMMARY(HttpStatus.CONFLICT, "요약하는 동안 게시글이 수정되었습니다. 다시 요약해주세요."),
     AI_REQUEST_FAILED(HttpStatus.BAD_GATEWAY, "AI 요청 처리에 실패했습니다."),
     AI_RESPONSE_INVALID(HttpStatus.BAD_GATEWAY, "AI 응답이 올바르지 않습니다.");
 

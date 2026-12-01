@@ -13,6 +13,7 @@ import com.bear.studyboard.post.dto.PostDetailResponseDTO;
 import com.bear.studyboard.post.dto.PostListItemResponseDTO;
 import com.bear.studyboard.post.dto.UpdatePostRequestDTO;
 import com.bear.studyboard.post.entity.StudyPost;
+import com.bear.studyboard.post.repository.PostSummaryRepository;
 import com.bear.studyboard.post.repository.StudyPostRepository;
 import com.bear.studyboard.quiz.repository.QuizRepository;
 import lombok.RequiredArgsConstructor;
@@ -34,6 +35,7 @@ public class StudyPostService {
     private final CategoryRepository categoryRepository;
     private final CommentRepository commentRepository;
     private final QuizRepository quizRepository;
+    private final PostSummaryRepository postSummaryRepository;
 
     @Transactional(readOnly = true)
     public PageResponseDTO<PostListItemResponseDTO> findPosts(Pageable pageable, Long categoryId) {
@@ -88,6 +90,13 @@ public class StudyPostService {
                 ? null
                 : validateReferenceUrl(request.getReferenceUrl());
 
+        // 요약은 제목과 본문으로 만든다. 둘 중 하나가 실제로 바뀌면 저장된 요약은 맞지 않으므로 지운다.
+        boolean textChanged = (title != null && !title.equals(post.getTitle()))
+                || (content != null && !content.equals(post.getBody()));
+        if (textChanged) {
+            postSummaryRepository.deleteByStudyPostId(postId);
+        }
+
         post.update(title, content, category, referenceUrl, LocalDateTime.now());
         return PostDetailResponseDTO.from(post);
     }
@@ -97,6 +106,7 @@ public class StudyPostService {
         StudyPost post = findRequiredPost(postId);
         commentRepository.deleteByStudyPostId(postId);
         quizRepository.deleteByStudyPostId(postId);
+        postSummaryRepository.deleteByStudyPostId(postId);
         studyPostRepository.delete(post);
     }
 

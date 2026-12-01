@@ -161,3 +161,38 @@
 .error > :first-child {
   align-self: stretch;
 }
+
+/* ---- 저장 시각 / 다시 요약 ---- */
+
+.savedAt {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.note {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  padding-top: var(--spacing-12);
+  border-top: 1px solid var(--color-line-neutral-tertiary);
+}
+
+.confirmText {
+  color: var(--color-foreground-neutral-secondary);
+  flex: 1 1 14rem;
+}
+
+.confirmActions {
+  display: flex;
+  gap: var(--spacing-8);
+}

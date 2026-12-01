@@ -18,7 +18,7 @@ import styles from './Summaries.module.css'
 
 const SIZES = [10]
 
-function SummaryCard({ post, entry, onRequest }) {
+function SummaryCard({ post, entry, onRequest, onReload }) {
   const done = entry?.data && !entry.loading
   return (
     <li>
@@ -30,7 +30,7 @@ function SummaryCard({ post, entry, onRequest }) {
             <span className={`${styles.postNo} caption1`}>· {formatDate(post.createdAt)}</span>
             {done ? (
               <Badge tone="positive" className={styles.doneBadge}>
-                요약 완료
+                요약 저장됨
               </Badge>
             ) : null}
           </div>
@@ -38,18 +38,13 @@ function SummaryCard({ post, entry, onRequest }) {
             <Link to={`/posts/${post.id}`}>{post.title}</Link>
           </h2>
 
-          <SummaryBrief entry={entry} onRequest={onRequest} />
+          <SummaryBrief entry={entry} onRequest={onRequest} onReload={onReload} />
 
           <div className={styles.cardFooter}>
             <Link to={`/posts/${post.id}`} className={`${styles.origin} label2 label2-bold`}>
               원문 전체 포스트 보기
               <Icon name="chevronRight" size={14} />
             </Link>
-            {entry?.data ? (
-              <Button size="sm" icon="refresh" onClick={onRequest} loading={entry.loading}>
-                재요약 요청
-              </Button>
-            ) : null}
           </div>
         </div>
       </Card>
@@ -63,12 +58,12 @@ function SideTips() {
       <Card padding="md" className={styles.sideCard}>
         <h2 className={`${styles.sideTitle} headline2 headline2-bold`}>요약 노트 쓰는 법</h2>
         <ol className={`${styles.steps} label1-reading`}>
-          <li>복습할 게시글 카드에서 <strong>요약 보기</strong>를 누르세요.</li>
-          <li>AI 가 본문을 핵심 주제·주요 내용·핵심 키워드 세 줄로 줄여 줍니다.</li>
-          <li>요약은 저장되지 않습니다. 화면을 다시 열면 새로 요청해야 합니다.</li>
+          <li>요약이 없는 카드에서 <strong>AI 요약 만들기</strong>를 누르세요.</li>
+          <li>AI 가 본문을 핵심 주제·주요 내용·핵심 키워드 세 줄로 줄여 저장합니다. 다시 열어도 남아 있습니다.</li>
           <li>
-            <strong>재요약 요청</strong>을 누르면 다른 표현으로 다시 만듭니다.
+            <strong>다시 요약</strong>을 누르면 기존 요약을 지우고 새 결과로 바꿉니다.
           </li>
+          <li>글의 제목이나 본문을 고치면 저장된 요약은 지워집니다. 고친 내용으로 다시 요약하세요.</li>
         </ol>
       </Card>
       <Card padding="md" className={`${styles.sideCard} ${styles.tip}`}>
@@ -94,7 +89,8 @@ export default function Summaries() {
     getPosts({ categoryId: query.category, page: query.page, size: query.size }, { signal }),
   )
   const shown = posts.data ?? posts.staleData
-  const { entries, request } = useSummaries()
+  // 지금 보이는 글들의 저장된 요약을 바로 읽는다 (AI 는 부르지 않는다)
+  const { entries, load, request } = useSummaries(shown?.items.map((p) => p.id))
 
   return (
     <Page>
@@ -102,7 +98,7 @@ export default function Summaries() {
         eyebrow={
           <>
             <Badge tone="brand">AI 인출 가속기</Badge>
-            <span className={`${styles.endpoint} caption1`}>POST /api/posts/{'{postId}'}/summary</span>
+            <span className={`${styles.endpoint} caption1`}>GET · POST /api/posts/{'{postId}'}/summary</span>
           </>
         }
         title="AI 핵심 요약 노트"
@@ -143,7 +139,13 @@ export default function Summaries() {
             <>
               <ul className={`${styles.list} ${posts.loading ? styles.stale : ''}`} aria-busy={posts.loading}>
                 {shown.items.map((post) => (
-                  <SummaryCard key={post.id} post={post} entry={entries[post.id]} onRequest={() => request(post.id)} />
+                  <SummaryCard
+                    key={post.id}
+                    post={post}
+                    entry={entries[post.id]}
+                    onRequest={() => request(post.id)}
+                    onReload={() => load(post.id, { force: true })}
+                  />
                 ))}
               </ul>
               <div className={styles.pager}>

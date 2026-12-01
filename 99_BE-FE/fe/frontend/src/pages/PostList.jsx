@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
-import { getCategories } from '../api/categories'
+import { getCategories, insertCategory } from '../api/categories'
 import { getPosts } from '../api/posts'
+import { useAuth } from '../components/auth/context'
 import CategoryChips from '../components/CategoryChips'
+import CategoryCreate from '../components/CategoryCreate'
 import { formatDate, initial } from '../components/format'
 import { buildListQuery, readListQuery } from '../components/listQuery'
 import Icon from '../components/Icon'
@@ -102,6 +104,7 @@ export default function PostList() {
   const query = readQuery(searchParams)
   const notice = useLocation().state?.notice // 다른 화면에서 넘겨준 안내 (예: 삭제 완료)
   const [view, setView] = useState('card') // 화면 상태: card | table
+  const { member } = useAuth()
 
   const categories = useRequest('categories', () => getCategories())
   const posts = useRequest(`posts:${query.category}:${query.page}:${query.size}`, (signal) =>
@@ -124,7 +127,7 @@ export default function PostList() {
         title="복습 게시글 목록"
         description="쌓인 핵심 기술 노트를 주기적으로 다시 읽고, 퀴즈로 꺼내 보며 오래 기억하세요."
         actions={
-          <Button variant="primary" size="lg" icon="edit" to="/posts/new">
+          <Button variant="primary" size="lg" icon="edit" to={query.category ? `/posts/new?category=${query.category}` : '/posts/new'}>
             새 게시글 작성
           </Button>
         }
@@ -138,7 +141,23 @@ export default function PostList() {
 
       {/* 카테고리 */}
       <Card padding="sm" className={styles.categoryBar}>
-        <p className={`${styles.barLabel} caption1 caption1-bold`}>카테고리 탐색</p>
+        <div className={styles.barHead}>
+          <p className={`${styles.barLabel} caption1 caption1-bold`}>카테고리 탐색</p>
+          {member && categories.data ? (
+            <div className={styles.barCreate}>
+              <CategoryCreate
+                existing={categories.data}
+                onCreated={(category) => {
+                  categories.setData((list) => insertCategory(list, category))
+                  // 만든 카테고리로 바로 거른다. 안내는 기존 notice 자리에 보여 준다
+                  setSearchParams(buildQuery({ ...query, category: category.id, page: 1 }), {
+                    state: { notice: `'${category.name}' 카테고리를 만들었습니다. 이 카테고리로 첫 글을 써 보세요.` },
+                  })
+                }}
+              />
+            </div>
+          ) : null}
+        </div>
         <CategoryChips
           categories={categories}
           selected={query.category}

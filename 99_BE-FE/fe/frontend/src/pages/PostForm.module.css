@@ -4,6 +4,11 @@
   gap: var(--spacing-24);
 }
 
+/* 카테고리 선택 바로 아래에 붙인다 (.form 의 간격을 줄인다) */
+.categoryCreate {
+  margin-top: calc(-1 * var(--spacing-16));
+}
+
 .actions {
   display: flex;
   justify-content: flex-end;

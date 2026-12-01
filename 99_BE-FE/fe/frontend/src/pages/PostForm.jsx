@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
-import { getCategories } from '../api/categories'
+import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
+import { getCategories, insertCategory } from '../api/categories'
 import { createPost, getPost, updatePost } from '../api/posts'
+import { getSummary } from '../api/summary'
 import { useAuth } from '../components/auth/context'
+import CategoryCreate from '../components/CategoryCreate'
 import { errorText } from '../components/format'
 import { Page, PageHeader } from '../components/layout/Page'
 import Alert from '../components/ui/Alert'
@@ -37,11 +39,11 @@ function validate(form, original) {
 
 const counter = (value, max) => `${value.length.toLocaleString()} / ${max.toLocaleString()}`
 
-function PostFormBody({ mode, original, member }) {
+function PostFormBody({ mode, original, member, initialCategory }) {
   const navigate = useNavigate()
   const categories = useRequest('categories', () => getCategories())
   const [form, setForm] = useState(() => ({
-    categoryId: original?.category?.id ? String(original.category.id) : '',
+    categoryId: original?.category?.id ? String(original.category.id) : (initialCategory ?? ''),
     title: original?.title ?? '',
     content: original?.content ?? '',
     referenceUrl: original?.referenceUrl ?? '',
@@ -49,6 +51,11 @@ function PostFormBody({ mode, original, member }) {
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
+  // 수정 화면: 저장된 요약이 있으면 제목·본문을 바꿀 때 지워진다고 알려 준다. 못 읽어도 수정에는 지장이 없다
+  const summary = useRequest(`summary:${original?.id ?? 'new'}`, (signal) =>
+    original ? getSummary(original.id, { signal }) : Promise.resolve(null),
+  )
+  const textChanged = original && (form.title.trim() !== original.title || form.content !== original.content)
 
   const update = (key) => (e) => {
     setForm((f) => ({ ...f, [key]: e.target.value }))
@@ -117,6 +124,20 @@ function PostFormBody({ mode, original, member }) {
         ))}
       </SelectField>
 
+      {categories.data ? (
+        <div className={styles.categoryCreate}>
+          <CategoryCreate
+            existing={categories.data}
+            onCreated={(category) => {
+              categories.setData((list) => insertCategory(list, category))
+              // 만든 카테고리를 바로 고른다. 이미 쓴 제목·본문은 그대로 둔다
+              setForm((f) => ({ ...f, categoryId: String(category.id) }))
+              setErrors((er) => ({ ...er, categoryId: undefined }))
+            }}
+          />
+        </div>
+      ) : null}
+
       <TextField
         label="제목"
         value={form.title}
@@ -151,6 +172,10 @@ function PostFormBody({ mode, original, member }) {
         hint={mode === 'edit' && original?.referenceUrl ? '등록된 링크는 다른 주소로 바꿀 수만 있습니다.' : '선택 사항입니다. 공식 문서나 원문 주소를 넣어 주세요.'}
         placeholder="https://"
       />
+
+      {textChanged && summary.data ? (
+        <Alert tone="info">제목이나 본문을 바꾸면 이 글의 저장된 AI 요약이 지워집니다. 저장한 뒤 요약 노트에서 다시 요약할 수 있습니다.</Alert>
+      ) : null}
 
       <div className={styles.actions}>
         <Button variant="ghost" size="lg" to={cancelTo} disabled={submitting}>
@@ -193,8 +218,11 @@ export default function PostForm({ mode }) {
   const { member } = useAuth()
   const location = useLocation()
   const { postId } = useParams()
+  // 목록에서 카테고리를 고른 채로 들어오면 그 카테고리를 미리 골라 둔다 (?category=3)
+  const [searchParams] = useSearchParams()
+  const initialCategory = /^\d+$/.test(searchParams.get('category') ?? '') ? searchParams.get('category') : undefined
 
-  if (!member) return <Navigate to="/login" replace state={{ from: location.pathname }} />
+  if (!member) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
 
   return (
     <Page width="narrow">
@@ -202,7 +230,7 @@ export default function PostForm({ mode }) {
         title={mode === 'create' ? '새 게시글 작성' : '게시글 수정'}
         description={mode === 'create' ? '오늘 공부한 내용을 정리해 두고, 나중에 요약과 퀴즈로 다시 꺼내 보세요.' : undefined}
       />
-      {mode === 'create' ? <PostFormBody mode="create" member={member} /> : <EditLoader postId={postId} member={member} />}
+      {mode === 'create' ? <PostFormBody mode="create" member={member} initialCategory={initialCategory} /> : <EditLoader postId={postId} member={member} />}
     </Page>
   )
 }

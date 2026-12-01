@@ -27,7 +27,8 @@ export default function Quizzes() {
     getPosts({ categoryId: query.category, page: query.page, size: query.size }, { signal }),
   )
   const shown = posts.data ?? posts.staleData
-  const { entries, request } = useSummaries()
+  // 저장된 요약은 카드에서 요약을 펼칠 때 읽는다 (먼저 떠올려 보게 하려고 접어 둔다)
+  const { entries, load, request } = useSummaries()
   const [shuffleSeed, setShuffleSeed] = useState(null) // 화면 상태: 랜덤 퀴즈 모드
 
   return (
@@ -92,6 +93,7 @@ export default function Quizzes() {
                 post={post}
                 summaryEntry={entries[post.id]}
                 onRequestSummary={() => request(post.id)}
+                onLoadSummary={(options) => load(post.id, options)}
                 shuffleSeed={shuffleSeed}
               />
             ))}

@@ -21,6 +21,24 @@
   padding: 0 var(--spacing-4);
 }
 
+.barHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  min-height: var(--dimension-32);
+}
+
+.barCreate {
+  min-width: 0;
+}
+
+/* 입력 칸이 펼쳐지면 한 줄을 다 쓴다 */
+.barCreate:has([role='group']) {
+  flex-basis: 100%;
+}
+
 /* ---- 조건 요약 ---- */
 
 .toolbar {

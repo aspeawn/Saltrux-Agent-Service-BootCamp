@@ -20,11 +20,13 @@ openapi.json에는 `securitySchemes`와 `security` 선언이 없다. **인증이
 | 회원·인증 | POST | `/api/members` | 확인 필요 |
 | 회원·인증 | POST | `/api/auth/login` | 확인 필요 |
 | 카테고리 | GET | `/api/categories` | 확인 필요 |
+| 카테고리 | POST | `/api/categories` | 없음 |
 | 게시글 | GET | `/api/posts` | 확인 필요 |
 | 게시글 | POST | `/api/posts` | 확인 필요 |
 | 게시글 | GET | `/api/posts/{postId}` | 확인 필요 |
 | 게시글 | PATCH | `/api/posts/{postId}` | 확인 필요 |
 | 게시글 | DELETE | `/api/posts/{postId}` | 확인 필요 |
+| 게시글 | GET | `/api/posts/{postId}/summary` | 없음 |
 | 게시글 | POST | `/api/posts/{postId}/summary` | 확인 필요 |
 | 댓글 | GET | `/api/posts/{postId}/comments` | 확인 필요 |
 | 댓글 | POST | `/api/posts/{postId}/comments` | 확인 필요 |
@@ -128,6 +130,19 @@ openapi.json에는 `securitySchemes`와 `security` 선언이 없다. **인증이
 | 요청 본문 | 선언 없음 |
 | 응답 필드 (200) | `ApiResponseListCategoryResponseDTO`<br>`status`: integer (int32)<br>`message`: string<br>`data`: object[]<br>`data[].id`: integer (int64)<br>`data[].name`: string |
 
+### POST `/api/categories`
+
+| 항목 | 내용 |
+|---|---|
+| 메서드 | POST |
+| 경로 | `/api/categories` |
+| 인증 필요 | 없음 |
+| 경로 파라미터 | 선언 없음 |
+| 쿼리 파라미터 | 선언 없음 |
+| 요청 본문 | `application/json`, 필수<br>`CreateCategoryRequestDTO`<br>`name`: string |
+| 응답 필드 (201) | `ApiResponseCategoryResponseDTO`<br>`status`: integer (int32)<br>`message`: string<br>`data`: object<br>`data.id`: integer (int64)<br>`data.name`: string |
+| 확인 결과 | 이름 앞뒤 공백은 지우고 저장한다. 1~50자가 아니면 400 `INVALID_INPUT`.<br>같은 이름이 있으면 409 `CATEGORY_NAME_DUPLICATE`. 대소문자는 구분하지 않는다(DB 정렬 규칙). |
+
 ## 게시글
 
 ### GET `/api/posts`
@@ -200,7 +215,21 @@ openapi.json에는 `securitySchemes`와 `security` 선언이 없다. **인증이
 | 경로 파라미터 | `postId`: integer (int64), 필수 |
 | 쿼리 파라미터 | 선언 없음 |
 | 요청 본문 | 선언 없음 |
-| 응답 필드 (200) | `ApiResponsePostSummaryResponseDTO`<br>`status`: integer (int32)<br>`message`: string<br>`data`: object<br>`data.postId`: integer (int64)<br>`data.title`: string<br>`data.summary`: string |
+| 응답 필드 (200) | `ApiResponsePostSummaryResponseDTO`<br>`status`: integer (int32)<br>`message`: string<br>`data`: object<br>`data.postId`: integer (int64)<br>`data.title`: string<br>`data.summary`: string<br>`data.createdAt`: string (date-time) |
+| 확인 결과 | AI 로 요약을 만들어 저장한다. 이미 있으면 새 결과로 바꾼다(글마다 하나).<br>AI 가 실패하면(502) 기존 요약은 그대로 남는다.<br>요약하는 동안 글이 수정되면 저장하지 않고 409 `POST_CHANGED_DURING_SUMMARY`. |
+
+### GET `/api/posts/{postId}/summary`
+
+| 항목 | 내용 |
+|---|---|
+| 메서드 | GET |
+| 경로 | `/api/posts/{postId}/summary` |
+| 인증 필요 | 없음 |
+| 경로 파라미터 | `postId`: integer (int64), 필수 |
+| 쿼리 파라미터 | 선언 없음 |
+| 요청 본문 | 선언 없음 |
+| 응답 필드 (200) | `ApiResponsePostSummaryResponseDTO` (POST 와 같음) |
+| 확인 결과 | 저장된 요약만 읽는다. AI 를 부르지 않는다.<br>요약이 없으면 200 과 `data: null`. 글이 없으면 404 `POST_NOT_FOUND`.<br>글의 제목이나 본문이 바뀌면 요약은 지워진다(카테고리·참고 링크만 바꾸면 남는다). 글을 지우면 함께 지워진다. |
 
 ## 댓글
 

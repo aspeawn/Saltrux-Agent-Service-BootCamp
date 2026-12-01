@@ -63,7 +63,7 @@ function Generator({ postId, hasQuizzes, onCreated }) {
   )
 }
 
-export default function QuizCard({ post, summaryEntry, onRequestSummary, shuffleSeed }) {
+export default function QuizCard({ post, summaryEntry, onRequestSummary, onLoadSummary, shuffleSeed }) {
   const summaryId = useId()
   const [summaryOpen, setSummaryOpen] = useState(false)
   const quizzes = useRequest(`quizzes:${post.id}`, (signal) => getQuizzes(post.id, { signal }))
@@ -96,7 +96,10 @@ export default function QuizCard({ post, summaryEntry, onRequestSummary, shuffle
               className={`${styles.summaryToggle} label1 label1-bold`}
               aria-expanded={summaryOpen}
               aria-controls={summaryId}
-              onClick={() => setSummaryOpen((o) => !o)}
+              onClick={() => {
+                if (!summaryOpen) onLoadSummary() // 이미 읽었으면 다시 부르지 않는다
+                setSummaryOpen(!summaryOpen)
+              }}
             >
               <Icon name="sparkle" size={16} />
               AI 핵심 요약
@@ -105,7 +108,11 @@ export default function QuizCard({ post, summaryEntry, onRequestSummary, shuffle
             </button>
             {summaryOpen ? (
               <div id={summaryId} className={styles.summaryBody}>
-                <SummaryBrief entry={summaryEntry} onRequest={onRequestSummary} />
+                <SummaryBrief
+                  entry={summaryEntry}
+                  onRequest={onRequestSummary}
+                  onReload={() => onLoadSummary({ force: true })}
+                />
               </div>
             ) : null}
           </div>

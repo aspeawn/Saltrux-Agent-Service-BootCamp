@@ -2,6 +2,7 @@
 
 
 
+DROP TABLE IF EXISTS post_summaries;
 DROP TABLE IF EXISTS quizzes;
 DROP TABLE IF EXISTS comments;
 DROP TABLE IF EXISTS study_posts;
@@ -69,6 +70,17 @@ CREATE TABLE quizzes (
                          PRIMARY KEY (id),
                          CONSTRAINT fk_quizzes_study_post FOREIGN KEY (study_post_id) REFERENCES study_posts (id) ON DELETE RESTRICT,
                          INDEX ix_quizzes_post (study_post_id, id)
+) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
+
+CREATE TABLE post_summaries (
+                                id BIGINT NOT NULL AUTO_INCREMENT,
+                                study_post_id BIGINT NOT NULL,
+                                summary TEXT NOT NULL,
+                                created_at DATETIME(6) NOT NULL,
+                                PRIMARY KEY (id),
+                                CONSTRAINT uq_post_summaries_post UNIQUE (study_post_id),
+                                CONSTRAINT fk_post_summaries_study_post FOREIGN KEY (study_post_id) REFERENCES study_posts (id) ON DELETE RESTRICT
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 
 
