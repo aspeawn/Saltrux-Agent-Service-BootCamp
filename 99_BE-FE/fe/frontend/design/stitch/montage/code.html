@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Montage 복습노트</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-error-container": "#93000a", "foreground-neutral-quaternary": "#37383C47", "background-neutral-secondary": "#F7F7F8", "line-neutral-primary-opaque": "#E1E2E4", "surface-neutral-inverse": "#1B1C1E", "error-container": "#ffdad6", "outline": "#727687", "surface-brand-strong": "#005EEB", "secondary-fixed-dim": "#b3c5ff", "tertiary": "#0050c9", "line-neutral-secondary": "#70737C29", "surface-neutral-secondary": "#70737C14", "effect-dimmer-primary": "#17171985", "surface-negative-primary": "#FF424214", "surface-neutral-tertiary": "#70737C0D", "line-brand-focus": "#0066FF1F", "foreground-positive-primary": "#00BF40", "outline-variant": "#c2c6d8", "foreground-accent-cyan": "#0098B2", "foreground-cautionary-primary": "#FF9200", "on-surface-variant": "#424656", "foreground-accent-purple": "#AD36E3", "on-primary-container": "#f8f7ff", "line-neutral-tertiary-opaque": "#F4F4F5", "line-positive-primary": "#00BF406E", "effect-transparent-primary": "#FFFFFF14", "foreground-accent-pink": "#E846CD", "foreground-accent-lime": "#429E00", "on-secondary-fixed": "#001849", "on-secondary-fixed-variant": "#003fa3", "on-primary-fixed": "#001849", "surface-elevated-primary": "#FFFFFF", "foreground-neutral-tertiary": "#37383C9C", "foreground-neutral-secondary": "#2E2F33E0", "line-cautionary-primary": "#FF92006E", "surface-negative-strong": "#FF42421F", "line-negative-strong": "#FF424285", "secondary-fixed": "#dae1ff", "surface": "#fcf8fb", "secondary-container": "#236bf8", "surface-container-lowest": "#ffffff", "surface-tint": "#0054d6", "primary-container": "#0066ff", "foreground-neutral-primary": "#171719", "surface-neutral-primary": "#FFFFFF", "on-secondary": "#ffffff", "surface-container": "#f0edef", "on-tertiary-fixed": "#001848", "surface-container-low": "#f6f3f5", "surface-neutral-strong": "#70737C29", "background": "#fcf8fb", "error": "#ba1a1a", "foreground-neutral-inverse": "#F7F7F8", "on-primary-fixed-variant": "#003fa4", "inverse-on-surface": "#f3f0f2", "surface-container-highest": "#e4e2e4", "on-secondary-container": "#fefcff", "on-surface": "#1b1b1d", "line-neutral-tertiary": "#70737C14", "surface-disable-primary": "#F4F4F5", "tertiary-container": "#2e6ae7", "surface-positive-primary": "#00BF4014", "surface-variant": "#e4e2e4", "inverse-surface": "#303032", "primary-fixed-dim": "#b3c5ff", "surface-brand-primary": "#0066FF", "inverse-primary": "#b3c5ff", "line-negative-primary": "#FF42426E", "foreground-inactive-primary": "#989BA2", "primary": "#0050cb", "surface-bright": "#fcf8fb", "surface-cautionary-primary": "#FF920014", "tertiary-fixed-dim": "#b2c5ff", "line-neutral-secondary-opaque": "#EAEBEC", "on-primary": "#ffffff", "line-negative-focus": "#FF42421F", "surface-elevated-secondary": "#F7F7F8", "line-neutral-primary": "#70737C38", "foreground-brand-primary": "#0066FF", "foreground-negative-primary": "#FF4242", "background-neutral-primary": "#FFFFFF", "primary-fixed": "#dae1ff", "foreground-brand-inverse": "#3385FF", "foreground-neutral-strong": "#000000", "foreground-disable-primary": "#37383C29", "tertiary-fixed": "#dae2ff", "on-tertiary-container": "#f8f7ff", "on-tertiary": "#ffffff", "surface-brand-subtle": "#0066FF0D", "on-error": "#ffffff", "line-brand-primary": "#0066FF47", "on-background": "#1b1b1d", "line-brand-strong": "#0066FF6E", "effect-transparent-secondary": "#FFFFFF47", "foreground-negative-strong": "#E52222", "foreground-accent-lightblue": "#008DCF", "surface-dim": "#dcd9dc", "surface-brand-heavy": "#0054D1", "surface-container-high": "#eae7ea", "foreground-accent-violet": "#5B37ED", "secondary": "#0052d0", "on-tertiary-fixed-variant": "#0040a2" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-sm": "1.5rem", "space-2xl": "2.5rem", "space-3xl": "3rem", "space-lg": "1.5rem", "margin-xl": "4rem", "margin-lg": "3rem", "margin-md": "2rem", "gutter": "1rem", "gutter-md": "1.5rem", "space-2xs": "0.125rem", "gutter-sm": "1rem", "space-md": "1rem", "space-xs": "0.25rem", "margin": "1rem", "space-5xl": "5rem", "gutter-xl": "2rem", "gutter-lg": "1.5rem", "space-hairline": "0.03125rem", "space-4xl": "4rem", "space-sm": "0.5rem", "space-xl": "2rem" }, "fontFamily": { "title-3": ["Inter"], "body-2": ["Inter"], "headline-2": ["Inter"], "display-2": ["Inter"], "body-1": ["Inter"], "body-2-reading": ["Inter"], "label-1-reading": ["Inter"], "title-1": ["Inter"], "heading-2": ["Inter"], "display-2-mobile": ["Inter"], "display-1-mobile": ["Inter"], "label-2": ["Inter"], "headline-1": ["Inter"], "label-1": ["Inter"], "caption-2": ["Inter"], "body-1-reading": ["Inter"], "title-2": ["Inter"], "heading-1": ["Inter"], "caption-1": ["Inter"], "display-1": ["Inter"], "display-3": ["Inter"] }, "fontSize": { "title-3": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.023em", "fontWeight": "600" }], "body-2": ["0.9375rem", { "lineHeight": "1.375rem", "letterSpacing": "0.0096em", "fontWeight": "400" }], "headline-2": ["1.0625rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "600" }], "display-2": ["2.5rem", { "lineHeight": "3.25rem", "letterSpacing": "-0.0282em", "fontWeight": "700" }], "body-1": ["1rem", { "lineHeight": "1.5rem", "letterSpacing": "0.0057em", "fontWeight": "400" }], "body-2-reading": ["0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0.0096em", "fontWeight": "400" }], "label-1-reading": ["0.875rem", { "lineHeight": "1.375rem", "letterSpacing": "0.0145em", "fontWeight": "400" }], "title-1": ["2rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.0253em", "fontWeight": "700" }], "heading-2": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.012em", "fontWeight": "600" }], "display-2-mobile": ["2rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.0253em", "fontWeight": "700" }], "display-1-mobile": ["2.25rem", { "lineHeight": "3rem", "letterSpacing": "-0.027em", "fontWeight": "700" }], "label-2": ["0.8125rem", { "lineHeight": "1.125rem", "letterSpacing": "0.0194em", "fontWeight": "500" }], "headline-1": ["1.125rem", { "lineHeight": "1.625rem", "letterSpacing": "-0.002em", "fontWeight": "600" }], "label-1": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.0145em", "fontWeight": "500" }], "caption-2": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.0311em", "fontWeight": "400" }], "body-1-reading": ["1rem", { "lineHeight": "1.625rem", "letterSpacing": "0.0057em", "fontWeight": "400" }], "title-2": ["1.75rem", { "lineHeight": "2.375rem", "letterSpacing": "-0.0236em", "fontWeight": "700" }], "heading-1": ["1.375rem", { "lineHeight": "1.875rem", "letterSpacing": "-0.0194em", "fontWeight": "600" }], "caption-1": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.0252em", "fontWeight": "400" }], "display-1": ["3.5rem", { "lineHeight": "4.5rem", "letterSpacing": "-0.0319em", "fontWeight": "700" }], "display-3": ["2.25rem", { "lineHeight": "3rem", "letterSpacing": "-0.027em", "fontWeight": "700" }] } } } };</script></head><body class="bg-surface font-body-1 text-body-1 text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm focus:outline-none group" data-path="home" href="#"><div class="w-9 h-9 rounded-lg bg-surface-brand-primary flex items-center justify-center text-on-primary shadow-sm group-hover:bg-surface-brand-strong transition-colors"><span class="material-symbols-outlined text-[20px]">auto_stories</span></div><div class="flex flex-col"><span class="font-headline-2 text-headline-2 text-foreground-neutral-primary tracking-tight">Montage</span><span class="font-caption-2 text-caption-2 text-foreground-neutral-tertiary -mt-1">복습노트 플랫폼</span></div></a><nav class="hidden md:flex items-center gap-space-xs" data-active-classes="bg-surface-brand-subtle text-foreground-brand-primary font-label-1 text-label-1 rounded-lg"><a aria-current="page" class="px-space-md py-space-sm transition-colors bg-surface-brand-subtle text-foreground-brand-primary font-label-1 text-label-1 rounded-lg" data-path="home" href="#">홈</a><a class="px-space-md py-space-sm font-label-1 text-label-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-neutral-secondary rounded-lg transition-colors" data-path="posts" href="#">게시글 목록</a><a class="px-space-md py-space-sm font-label-1 text-label-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-neutral-secondary rounded-lg transition-colors" data-path="summaries" href="#">요약 노트</a><a class="px-space-md py-space-sm font-label-1 text-label-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-neutral-secondary rounded-lg transition-colors" data-path="quizzes" href="#">요약 및 퀴즈 모음</a></nav></div><div class="flex items-center gap-space-md"><div class="relative hidden sm:flex items-center w-52 lg:w-64"><span class="material-symbols-outlined absolute left-space-sm text-foreground-neutral-tertiary text-[18px] pointer-events-none">search</span><input class="w-full h-10 pl-9 pr-space-md font-body-2 text-body-2 bg-surface-container-low text-on-surface placeholder:text-foreground-neutral-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-surface-brand-primary focus:bg-surface-neutral-primary transition-all" placeholder="복습 노트 검색..." type="text"/></div><button aria-label="테마 변경" class="w-9 h-9 rounded-lg flex items-center justify-center bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-neutral-secondary transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">light_mode</span></button><button aria-label="알림" class="relative w-9 h-9 rounded-lg flex items-center justify-center bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-neutral-secondary transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden lg:flex flex-col text-left"><span class="font-label-2 text-label-2 text-on-surface leading-tight">학습러1호</span><span class="font-caption-2 text-caption-2 text-on-surface-variant leading-tight">learner1@montage.io</span></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-14rem)]"><div class="flex flex-col w-full">
+<div class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-space-xl flex flex-col gap-space-2xl">
+<!-- 1. Hero & Welcome Banner -->
+<section class="w-full relative overflow-hidden rounded-xl bg-surface-neutral-primary p-space-xl shadow-sm">
+<div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-sm max-w-2xl">
+<div class="inline-flex items-center gap-space-xs self-start px-space-sm py-space-2xs rounded-full bg-surface-brand-subtle text-foreground-brand-primary">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="font-label-2 text-label-2">망각 곡선 알림: 3차 간격 복습 타이밍 (4개 토픽 대기 중)</span>
+</div>
+<h1 class="font-title-1 text-title-1 text-foreground-neutral-primary tracking-tight">
+            오늘의 복습과 지식 인출을 시작해보세요
+          </h1>
+<p class="font-body-1-reading text-body-1-reading text-foreground-neutral-secondary">
+            누적된 개념 아카이브를 바탕으로 핵심을 요약하고, 즉각적인 퀴즈 인출 연습을 통해 장기 기억으로 전이시킵니다.
+          </p>
+</div>
+<div class="flex items-center gap-space-md bg-background-neutral-secondary px-space-lg py-space-md rounded-xl shrink-0">
+<div class="flex flex-col">
+<span class="font-caption-1 text-caption-1 text-foreground-neutral-tertiary">오늘 완료율</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-title-2 text-title-2 text-foreground-brand-primary font-bold">78%</span>
+<span class="font-caption-2 text-caption-2 text-foreground-neutral-tertiary">/ 100%</span>
+</div>
+<span class="font-caption-2 text-caption-2 text-foreground-positive-primary mt-space-2xs flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 전일 대비 +12%
+            </span>
+</div>
+<div class="w-14 h-14 relative flex items-center justify-center">
+<svg class="w-14 h-14 -rotate-90" viewbox="0 0 36 36">
+<path class="text-line-neutral-secondary-opaque" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-surface-brand-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="78, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="material-symbols-outlined text-foreground-brand-primary text-[20px] absolute">verified</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Core Feature Hub (3 Primary Shortcut Cards) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- 게시글 목록 -->
+<a class="group relative flex flex-col justify-between p-space-xl bg-surface-neutral-primary rounded-xl shadow-sm hover:shadow-md transition-all duration-200" data-path="posts" href="#">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 rounded-xl bg-surface-brand-subtle flex items-center justify-center text-foreground-brand-primary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">folder_copy</span>
+</div>
+<span class="font-caption-1 text-caption-1 px-space-sm py-space-2xs rounded-full bg-surface-neutral-secondary text-foreground-neutral-secondary">
+              총 142개 글
+            </span>
+</div>
+<div class="flex flex-col gap-space-xs mt-space-xs">
+<h2 class="font-title-3 text-title-3 text-foreground-neutral-primary group-hover:text-foreground-brand-primary transition-colors">
+              게시글 목록
+            </h2>
+<p class="font-body-2-reading text-body-2-reading text-foreground-neutral-tertiary">
+              카테고리별 테크 아카이브 및 등록된 전체 복습 노트를 탐색하고 분류 체계를 관리합니다.
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-lg mt-space-md">
+<span class="font-label-1 text-label-1 text-foreground-brand-primary font-semibold">아카이브 탐색</span>
+<div class="w-8 h-8 rounded-full bg-surface-brand-subtle flex items-center justify-center text-foreground-brand-primary group-hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- 요약 노트 -->
+<a class="group relative flex flex-col justify-between p-space-xl bg-surface-neutral-primary rounded-xl shadow-sm hover:shadow-md transition-all duration-200" data-path="summaries" href="#">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 rounded-xl bg-surface-positive-primary flex items-center justify-center text-foreground-positive-primary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">auto_awesome</span>
+</div>
+<span class="font-caption-1 text-caption-1 px-space-sm py-space-2xs rounded-full bg-surface-positive-primary text-foreground-positive-primary font-medium">
+              오늘 새 요약 8건
+            </span>
+</div>
+<div class="flex flex-col gap-space-xs mt-space-xs">
+<h2 class="font-title-3 text-title-3 text-foreground-neutral-primary group-hover:text-foreground-positive-primary transition-colors">
+              요약 노트
+            </h2>
+<p class="font-body-2-reading text-body-2-reading text-foreground-neutral-tertiary">
+              복잡한 지식을 AI가 3줄 핵심으로 정제한 요약 모음집. 빠른 리마인드에 최적화되어 있습니다.
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-lg mt-space-md">
+<span class="font-label-1 text-label-1 text-foreground-positive-primary font-semibold">즉시 복습하기</span>
+<div class="w-8 h-8 rounded-full bg-surface-positive-primary flex items-center justify-center text-foreground-positive-primary group-hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- 요약 및 퀴즈 모음 -->
+<a class="group relative flex flex-col justify-between p-space-xl bg-surface-neutral-primary rounded-xl shadow-sm hover:shadow-md transition-all duration-200" data-path="quizzes" href="#">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 rounded-xl bg-surface-cautionary-primary flex items-center justify-center text-foreground-cautionary-primary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">quiz</span>
+</div>
+<span class="font-caption-1 text-caption-1 px-space-sm py-space-2xs rounded-full bg-surface-cautionary-primary text-foreground-cautionary-primary font-medium">
+              완료율 65%
+            </span>
+</div>
+<div class="flex flex-col gap-space-xs mt-space-xs">
+<h2 class="font-title-3 text-title-3 text-foreground-neutral-primary group-hover:text-foreground-cautionary-primary transition-colors">
+              요약 및 퀴즈 모음
+            </h2>
+<p class="font-body-2-reading text-body-2-reading text-foreground-neutral-tertiary">
+              핵심 인출 퀴즈와 AI 채점 피드백을 한곳에서 풀며 취약한 개념을 능동적으로 보완합니다.
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-lg mt-space-md">
+<span class="font-label-1 text-label-1 text-foreground-cautionary-primary font-semibold">퀴즈 세트 풀기</span>
+<div class="w-8 h-8 rounded-full bg-surface-cautionary-primary flex items-center justify-center text-foreground-cautionary-primary group-hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</a>
+</section>
+<!-- 3. Main Content Split: Discussion Feed & Widgets -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left Column: 최근 토론 및 복습 피드백 중인 목록 (8 cols) -->
+<section class="lg:col-span-8 flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-2.5 h-6 rounded-full bg-surface-brand-primary"></div>
+<h2 class="font-heading-1 text-heading-1 text-foreground-neutral-primary">
+              최근 토론 및 복습 피드백 중인 목록
+            </h2>
+</div>
+<a class="font-label-1 text-label-1 text-foreground-brand-primary hover:underline flex items-center gap-space-2xs" href="#">
+            전체 피드백 보기 <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Card 1 -->
+<article class="p-space-lg bg-surface-neutral-primary rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-space-xs py-space-2xs rounded bg-surface-neutral-secondary text-foreground-neutral-secondary font-caption-2 text-caption-2">네트워크</span>
+<span class="font-caption-1 text-caption-1 text-foreground-neutral-tertiary">1시간 전 피드백 등록</span>
+</div>
+<h3 class="font-headline-1 text-headline-1 text-foreground-neutral-primary hover:text-foreground-brand-primary cursor-pointer transition-colors">
+                  HTTP/2와 HTTP/3의 핵심 차이점 및 QUIC 프로토콜
+                </h3>
+</div>
+<span class="inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-surface-brand-subtle text-foreground-brand-primary font-caption-2 text-caption-2 shrink-0">
+<span class="material-symbols-outlined text-[14px]">forum</span> 참여자 5명
+              </span>
+</div>
+<!-- Feedback bubble preview -->
+<div class="p-space-md bg-background-neutral-secondary rounded-lg flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-brand-primary text-on-primary flex items-center justify-center font-caption-1 text-caption-1 shrink-0 font-bold">
+                CE
+              </div>
+<div class="flex flex-col gap-space-2xs min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-2 text-label-2 text-foreground-neutral-primary font-semibold">클라우드엔지니어</span>
+<span class="font-caption-2 text-caption-2 text-foreground-neutral-tertiary">시니어 멘토</span>
+</div>
+<p class="font-body-2 text-body-2 text-foreground-neutral-secondary line-clamp-2">
+                  "TCP Head-of-line blocking이 QUIC에서 스트림 단위 독립성으로 어떻게 해결되는지 도식과 함께 정리해주셔서 이해가 빠릅니다. UDP 기반 연결 마이그레이션(Connection Migration) 관점도 퀴즈에 추가하면 더 완벽할 것 같아요."
+                </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-md font-caption-1 text-caption-1 text-foreground-neutral-tertiary">
+<span class="flex items-center gap-space-2xs"><span class="material-symbols-outlined text-[16px]">mode_comment</span> 코멘트 14</span>
+<span class="flex items-center gap-space-2xs"><span class="material-symbols-outlined text-[16px]">thumb_up</span> 도움돼요 28</span>
+</div>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-neutral-secondary hover:bg-surface-neutral-strong text-foreground-neutral-primary font-label-2 text-label-2 transition-colors flex items-center gap-space-2xs" type="button">
+                토론 참여하기 <span class="material-symbols-outlined text-[16px]">arrow_right_alt</span>
+</button>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="p-space-lg bg-surface-neutral-primary rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-space-xs py-space-2xs rounded bg-surface-neutral-secondary text-foreground-neutral-secondary font-caption-2 text-caption-2">운영체제</span>
+<span class="font-caption-1 text-caption-1 text-foreground-neutral-tertiary">3시간 전 피드백 등록</span>
+</div>
+<h3 class="font-headline-1 text-headline-1 text-foreground-neutral-primary hover:text-foreground-brand-primary cursor-pointer transition-colors">
+                  가상 메모리와 멀티레벨 페이징 기법 동작 원리
+                </h3>
+</div>
+<span class="inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-surface-brand-subtle text-foreground-brand-primary font-caption-2 text-caption-2 shrink-0">
+<span class="material-symbols-outlined text-[14px]">forum</span> 참여자 8명
+              </span>
+</div>
+<!-- Feedback bubble preview -->
+<div class="p-space-md bg-background-neutral-secondary rounded-lg flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-caption-1 text-caption-1 shrink-0 font-bold">
+                JD
+              </div>
+<div class="flex flex-col gap-space-2xs min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-2 text-label-2 text-foreground-neutral-primary font-semibold">주니어데브</span>
+<span class="font-caption-2 text-caption-2 text-foreground-neutral-tertiary">작성자</span>
+</div>
+<p class="font-body-2 text-body-2 text-foreground-neutral-secondary line-clamp-2">
+                  "TLB Hit/Miss 시 메모리 접근 횟수 계산 공식 부분 피드백 주신 대로 수정 반영했습니다! 2단계 페이징 환경에서의 지연시간(Effective Access Time) 공식도 하단에 보완해두었습니다."
+                </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-md font-caption-1 text-caption-1 text-foreground-neutral-tertiary">
+<span class="flex items-center gap-space-2xs"><span class="material-symbols-outlined text-[16px]">mode_comment</span> 코멘트 21</span>
+<span class="flex items-center gap-space-2xs"><span class="material-symbols-outlined text-[16px]">thumb_up</span> 도움돼요 43</span>
+</div>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-neutral-secondary hover:bg-surface-neutral-strong text-foreground-neutral-primary font-label-2 text-label-2 transition-colors flex items-center gap-space-2xs" type="button">
+                토론 참여하기 <span class="material-symbols-outlined text-[16px]">arrow_right_alt</span>
+</button>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="p-space-lg bg-surface-neutral-primary rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-space-xs py-space-2xs rounded bg-surface-neutral-secondary text-foreground-neutral-secondary font-caption-2 text-caption-2">데이터베이스</span>
+<span class="font-caption-1 text-caption-1 text-foreground-neutral-tertiary">5시간 전 피드백 등록</span>
+</div>
+<h3 class="font-headline-1 text-headline-1 text-foreground-neutral-primary hover:text-foreground-brand-primary cursor-pointer transition-colors">
+                  B-Tree 인덱스 vs LSM-Tree: 쓰기 증폭(Write Amplification) 비교
+                </h3>
+</div>
+<span class="inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-surface-brand-subtle text-foreground-brand-primary font-caption-2 text-caption-2 shrink-0">
+<span class="material-symbols-outlined text-[14px]">forum</span> 참여자 3명
+              </span>
+</div>
+<!-- Feedback bubble preview -->
+<div class="p-space-md bg-background-neutral-secondary rounded-lg flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-cautionary-primary text-foreground-cautionary-primary flex items-center justify-center font-caption-1 text-caption-1 shrink-0 font-bold">
+                DB
+              </div>
+<div class="flex flex-col gap-space-2xs min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-2 text-label-2 text-foreground-neutral-primary font-semibold">데이터덕후</span>
+<span class="font-caption-2 text-caption-2 text-foreground-neutral-tertiary">동료 학습자</span>
+</div>
+<p class="font-body-2 text-body-2 text-foreground-neutral-secondary line-clamp-2">
+                  "RocksDB 컴팩션(Compaction) 전략에 따른 성능 트레이드오프 요약이 아주 유익했습니다. 생성된 3문항 퀴즈 난이도도 면접 대비용으로 적절하네요."
+                </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-md font-caption-1 text-caption-1 text-foreground-neutral-tertiary">
+<span class="flex items-center gap-space-2xs"><span class="material-symbols-outlined text-[16px]">mode_comment</span> 코멘트 9</span>
+<span class="flex items-center gap-space-2xs"><span class="material-symbols-outlined text-[16px]">thumb_up</span> 도움돼요 19</span>
+</div>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-neutral-secondary hover:bg-surface-neutral-strong text-foreground-neutral-primary font-label-2 text-label-2 transition-colors flex items-center gap-space-2xs" type="button">
+                토론 참여하기 <span class="material-symbols-outlined text-[16px]">arrow_right_alt</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- Right Column: Sub Widgets (4 cols) -->
+<aside class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Widget 1: 오늘의 추천 퀴즈 바로풀기 -->
+<div class="p-space-lg bg-surface-neutral-primary rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-foreground-brand-primary text-[20px]">bolt</span>
+<h3 class="font-headline-2 text-headline-2 text-foreground-neutral-primary">오늘의 추천 퀴즈</h3>
+</div>
+<span class="font-caption-2 text-caption-2 px-space-xs py-space-2xs rounded bg-surface-brand-subtle text-foreground-brand-primary font-semibold">Q1 / 3</span>
+</div>
+<div class="p-space-md rounded-lg bg-background-neutral-secondary flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-foreground-brand-primary"></span>
+<span class="font-caption-1 text-caption-1 text-foreground-neutral-tertiary">자료구조 · 해시 테이블</span>
+</div>
+<p class="font-body-2-reading text-body-2-reading text-foreground-neutral-primary font-medium">
+              해시 충돌 해결 기법 중 'Open Addressing - 선형 탐사(Linear Probing)'의 주된 단점은 무엇인가요?
+            </p>
+</div>
+<!-- Interactive options mock -->
+<div class="flex flex-col gap-space-xs" id="quiz-options-group">
+<button class="w-full text-left p-space-sm rounded-lg bg-surface hover:bg-surface-neutral-secondary font-label-2 text-label-2 text-foreground-neutral-secondary transition-colors flex items-center gap-space-sm" onclick="this.classList.toggle('bg-surface-brand-subtle'); this.classList.toggle('text-foreground-brand-primary');" type="button">
+<span class="w-5 h-5 rounded-full bg-surface-neutral-secondary text-foreground-neutral-primary flex items-center justify-center font-caption-2 text-caption-2 shrink-0">1</span>
+<span>1차 클러스터링(Primary Clustering) 현상 발생</span>
+</button>
+<button class="w-full text-left p-space-sm rounded-lg bg-surface hover:bg-surface-neutral-secondary font-label-2 text-label-2 text-foreground-neutral-secondary transition-colors flex items-center gap-space-sm" onclick="this.classList.toggle('bg-surface-brand-subtle'); this.classList.toggle('text-foreground-brand-primary');" type="button">
+<span class="w-5 h-5 rounded-full bg-surface-neutral-secondary text-foreground-neutral-primary flex items-center justify-center font-caption-2 text-caption-2 shrink-0">2</span>
+<span>추가적인 연결 리스트 포인터 메모리 낭비</span>
+</button>
+<button class="w-full text-left p-space-sm rounded-lg bg-surface hover:bg-surface-neutral-secondary font-label-2 text-label-2 text-foreground-neutral-secondary transition-colors flex items-center gap-space-sm" onclick="this.classList.toggle('bg-surface-brand-subtle'); this.classList.toggle('text-foreground-brand-primary');" type="button">
+<span class="w-5 h-5 rounded-full bg-surface-neutral-secondary text-foreground-neutral-primary flex items-center justify-center font-caption-2 text-caption-2 shrink-0">3</span>
+<span>해시 함수 계산의 극심한 시간 복잡도 증가</span>
+</button>
+</div>
+<a class="w-full py-space-sm bg-surface-brand-primary hover:bg-surface-brand-strong text-on-primary rounded-lg font-label-1 text-label-1 text-center transition-colors font-medium" data-path="quizzes" href="#">
+            정답 제출 및 AI 해설 확인
+          </a>
+</div>
+<!-- Widget 2: 복습 스트릭 현황 -->
+<div class="p-space-lg bg-surface-neutral-primary rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-foreground-cautionary-primary text-[20px]">local_fire_department</span>
+<h3 class="font-headline-2 text-headline-2 text-foreground-neutral-primary">복습 스트릭</h3>
+</div>
+<span class="font-label-1 text-label-1 text-foreground-cautionary-primary font-bold">14일 연속</span>
+</div>
+<p class="font-body-2 text-body-2 text-foreground-neutral-tertiary">
+            망각 주기 방어 완료! 이번 주 목표 7일 중 5일 달성 상태입니다.
+          </p>
+<!-- Streak Calendar Heatmap (7 Days) -->
+<div class="grid grid-cols-7 gap-space-xs text-center">
+<div class="flex flex-col items-center gap-space-2xs">
+<span class="font-caption-2 text-caption-2 text-foreground-neutral-tertiary">월</span>
+<div class="w-8 h-8 rounded-lg bg-surface-brand-primary text-on-primary flex items-center justify-center font-caption-1 text-caption-1">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-space-2xs">
+<span class="font-caption-2 text-caption-2 text-foreground-neutral-tertiary">화</span>
+<div class="w-8 h-8 rounded-lg bg-surface-brand-primary text-on-primary flex items-center justify-center font-caption-1 text-caption-1">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-space-2xs">
+<span class="font-caption-2 text-caption-2 text-foreground-neutral-tertiary">수</span>
+<div class="w-8 h-8 rounded-lg bg-surface-brand-primary text-on-primary flex items-center justify-center font-caption-1 text-caption-1">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-space-2xs">
+<span class="font-caption-2 text-caption-2 text-foreground-neutral-tertiary">목</span>
+<div class="w-8 h-8 rounded-lg bg-surface-brand-primary text-on-primary flex items-center justify-center font-caption-1 text-caption-1">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-space-2xs">
+<span class="font-caption-2 text-caption-2 text-foreground-brand-primary font-bold">금</span>
+<div class="w-8 h-8 rounded-lg bg-surface-brand-primary text-on-primary flex items-center justify-center font-caption-1 text-caption-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">local_fire_department</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-space-2xs">
+<span class="font-caption-2 text-caption-2 text-foreground-neutral-tertiary">토</span>
+<div class="w-8 h-8 rounded-lg bg-surface-neutral-secondary text-foreground-neutral-quaternary flex items-center justify-center font-caption-1 text-caption-1">
+                -
+              </div>
+</div>
+<div class="flex flex-col items-center gap-space-2xs">
+<span class="font-caption-2 text-caption-2 text-foreground-neutral-tertiary">일</span>
+<div class="w-8 h-8 rounded-lg bg-surface-neutral-secondary text-foreground-neutral-quaternary flex items-center justify-center font-caption-1 text-caption-1">
+                -
+              </div>
+</div>
+</div>
+<div class="mt-space-2xs p-space-sm bg-surface-cautionary-primary rounded-lg flex items-center gap-space-sm text-foreground-cautionary-primary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-caption-1 text-caption-1 font-medium">최대 연속 학습 기록: 28일 (상위 4%)</span>
+</div>
+</div>
+<!-- Widget 3: AI 추천 리마인드 팁 -->
+<div class="p-space-lg bg-surface-neutral-primary rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs text-foreground-neutral-secondary">
+<span class="material-symbols-outlined text-[18px] text-foreground-accent-purple">tips_and_updates</span>
+<span class="font-label-1 text-label-1 font-semibold">스마트 복습 팁</span>
+</div>
+<p class="font-body-2-reading text-body-2-reading text-foreground-neutral-tertiary">
+            단순히 눈으로 읽는 재독(Re-reading)보다 질문을 보고 스스로 떠올리는 <strong>능동적 인출(Active Recall)</strong>이 기억 유지율을 2.8배 향상시킵니다.
+          </p>
+</div>
+</aside>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-low mt-space-3xl"><div class="max-w-7xl mx-auto px-6 lg:px-12 py-space-2xl"><div class="flex flex-col md:flex-row md:items-start justify-between gap-space-xl"><div class="flex flex-col gap-space-sm max-w-sm"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-surface-brand-primary flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[16px]">auto_stories</span></div><span class="font-headline-2 text-headline-2 text-on-surface font-semibold">Montage 복습노트</span></div><p class="font-body-2 text-body-2 text-on-surface-variant">망각 곡선을 극복하는 스마트 복습 아카이브 플랫폼. 축적된 학습 데이터를 토대로 핵심 요약과 맞춤형 퀴즈를 생성합니다.</p></div><div class="grid grid-cols-2 sm:grid-cols-3 gap-space-lg text-left"><div class="flex flex-col gap-space-sm"><span class="font-label-1 text-label-1 text-on-surface font-semibold">플랫폼 자원</span><a class="font-body-2 text-body-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">서비스 소개</a><a class="font-body-2 text-body-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">API 연동 가이드</a><a class="font-body-2 text-body-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">복습 방법론 가이드</a></div><div class="flex flex-col gap-space-sm"><span class="font-label-1 text-label-1 text-on-surface font-semibold">운영 정책</span><a class="font-body-2 text-body-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">이용약관</a><a class="font-body-2 text-body-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">개인정보처리방침</a><a class="font-body-2 text-body-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">쿠키 설정</a></div><div class="flex flex-col gap-space-sm"><span class="font-label-1 text-label-1 text-on-surface font-semibold">시스템 현황</span><div class="flex items-center gap-space-xs font-body-2 text-body-2 text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-foreground-positive-primary"></span><span>서비스 정상 가동 중</span></div><a class="font-body-2 text-body-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">시스템 공지사항</a><a class="font-body-2 text-body-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">고객지원 센터</a></div></div></div><div class="mt-space-2xl pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md text-on-surface-variant"><span class="font-caption-1 text-caption-1">© 2025 Montage Review Note Inc. All rights reserved.</span><div class="flex items-center gap-space-md font-caption-1 text-caption-1"><span class="inline-block px-2 py-0.5 rounded-full bg-surface-neutral-secondary text-foreground-neutral-secondary">v2.4.0-stable</span><span>호스팅 인프라: Seoul Region</span></div></div></div></footer></body></html>

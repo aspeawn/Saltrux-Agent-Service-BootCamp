@@ -1,0 +1,27 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-14);
+  border-radius: var(--radius-12);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: var(--spacing-2);
+}
+
+.negative {
+  background: var(--color-surface-negative-primary);
+  color: var(--color-foreground-negative-strong);
+}
+
+.positive {
+  background: var(--color-surface-positive-primary);
+  color: var(--color-foreground-positive-primary);
+}
+
+.info {
+  background: var(--color-surface-brand-subtle);
+  color: var(--color-foreground-brand-primary);
+}

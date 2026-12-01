@@ -1,0 +1,21 @@
+.chips {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.error {
+  color: var(--color-foreground-negative-strong);
+  white-space: nowrap;
+}
+
+.retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-foreground-brand-primary);
+  text-decoration: underline;
+}

@@ -1,0 +1,28 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  height: var(--dimension-36);
+  padding: 0 var(--spacing-14);
+  border: 1px solid var(--color-line-neutral-secondary);
+  border-radius: var(--radius-10);
+  background: var(--color-surface-neutral-tertiary);
+  color: var(--color-foreground-neutral-secondary);
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.chip:hover {
+  background: var(--color-surface-neutral-secondary);
+  color: var(--color-foreground-neutral-primary);
+}
+
+.selected,
+.selected:hover {
+  background: var(--color-surface-brand-subtle);
+  border-color: var(--color-line-brand-primary);
+  color: var(--color-foreground-brand-primary);
+}

@@ -1,0 +1,190 @@
+.endpoint {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  min-width: 0;
+  margin-bottom: var(--spacing-24);
+}
+
+.sort {
+  flex-shrink: 0;
+  padding: var(--spacing-6) var(--spacing-12);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-neutral-secondary);
+  color: var(--color-foreground-neutral-primary);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--spacing-24);
+  align-items: start;
+}
+
+.main {
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.stale {
+  opacity: var(--opacity-52);
+}
+
+/* ---- 요약 카드 ---- */
+
+.card {
+  overflow: hidden;
+  border-left: var(--primitive-4) solid var(--color-surface-brand-primary);
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-24);
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+.postNo {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.doneBadge {
+  margin-left: auto;
+}
+
+.cardTitle {
+  color: var(--color-foreground-neutral-strong);
+}
+
+.cardTitle a:hover {
+  color: var(--color-foreground-brand-primary);
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  min-height: var(--dimension-32);
+}
+
+.origin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--color-foreground-brand-primary);
+}
+
+.origin:hover {
+  text-decoration: underline;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+  margin-top: var(--spacing-24);
+}
+
+.muted {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+/* ---- 사이드 ---- */
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  position: sticky;
+  top: var(--spacing-80);
+}
+
+.sideCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.sideTitle {
+  color: var(--color-foreground-neutral-strong);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding-left: var(--spacing-20);
+  list-style: decimal;
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.steps strong {
+  color: var(--color-foreground-neutral-primary);
+}
+
+.tip {
+  flex-direction: row;
+  background: var(--color-surface-neutral-tertiary);
+}
+
+.tipIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--dimension-36);
+  height: var(--dimension-36);
+  border-radius: var(--radius-10);
+  background: var(--color-surface-brand-primary);
+  color: var(--color-static-white);
+}
+
+.tipText {
+  margin-top: var(--spacing-4);
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+@media (max-width: 991px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .filterBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sort {
+    align-self: flex-start;
+  }
+
+  .cardInner {
+    padding: var(--spacing-16);
+  }
+}

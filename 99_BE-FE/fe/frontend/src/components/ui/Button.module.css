@@ -1,0 +1,117 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-12);
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.md {
+  height: var(--dimension-40);
+  padding: 0 var(--spacing-16);
+}
+
+.sm {
+  height: var(--dimension-32);
+  padding: 0 var(--spacing-12);
+  border-radius: var(--radius-8);
+}
+
+.lg {
+  height: var(--dimension-48);
+  padding: 0 var(--spacing-20);
+}
+
+.iconOnly.md {
+  width: var(--dimension-40);
+  padding: 0;
+}
+
+.iconOnly.sm {
+  width: var(--dimension-32);
+  padding: 0;
+}
+
+.primary {
+  background: var(--color-surface-brand-primary);
+  color: var(--color-static-white);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--color-surface-brand-strong);
+}
+
+.primary:active:not(:disabled) {
+  background: var(--color-surface-brand-heavy);
+}
+
+.secondary {
+  background: var(--color-surface-neutral-secondary);
+  border-color: var(--color-line-neutral-secondary);
+  color: var(--color-foreground-neutral-primary);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--color-surface-neutral-strong);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--color-surface-neutral-secondary);
+  color: var(--color-foreground-neutral-primary);
+}
+
+.danger {
+  background: var(--color-surface-negative-strong);
+  color: var(--color-foreground-negative-strong);
+}
+
+.danger:hover:not(:disabled) {
+  border-color: var(--color-line-negative-primary);
+}
+
+.button:disabled {
+  background: var(--color-surface-disable-primary);
+  border-color: transparent;
+  color: var(--color-foreground-disable-primary);
+}
+
+.button[aria-busy='true']:disabled {
+  /* 처리 중일 때는 원래 색을 유지해 누른 버튼임을 알 수 있게 한다 */
+  opacity: var(--opacity-74);
+}
+
+.primary[aria-busy='true']:disabled {
+  background: var(--color-surface-brand-primary);
+  color: var(--color-static-white);
+}
+
+.secondary[aria-busy='true']:disabled {
+  background: var(--color-surface-neutral-secondary);
+  color: var(--color-foreground-neutral-primary);
+}
+
+.spinner {
+  width: var(--dimension-16);
+  height: var(--dimension-16);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-50pct);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

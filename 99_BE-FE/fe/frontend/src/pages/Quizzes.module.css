@@ -1,0 +1,86 @@
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  min-width: 0;
+  margin-bottom: var(--spacing-24);
+}
+
+.sort {
+  flex-shrink: 0;
+  padding: var(--spacing-6) var(--spacing-12);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-neutral-secondary);
+  color: var(--color-foreground-neutral-primary);
+}
+
+.modeNote {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  margin: calc(-1 * var(--spacing-8)) 0 var(--spacing-16);
+  color: var(--color-foreground-brand-primary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.stale {
+  opacity: var(--opacity-52);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+  margin-top: var(--spacing-24);
+}
+
+.muted {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.science {
+  display: flex;
+  gap: var(--spacing-12);
+  margin-top: var(--spacing-40);
+  background: var(--color-surface-neutral-tertiary);
+}
+
+.scienceIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--dimension-36);
+  height: var(--dimension-36);
+  border-radius: var(--radius-10);
+  background: var(--color-surface-positive-primary);
+  color: var(--color-foreground-positive-primary);
+}
+
+.scienceTitle {
+  color: var(--color-foreground-neutral-strong);
+}
+
+.scienceText {
+  margin-top: var(--spacing-4);
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+@media (max-width: 767px) {
+  .filterBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sort {
+    align-self: flex-start;
+  }
+}

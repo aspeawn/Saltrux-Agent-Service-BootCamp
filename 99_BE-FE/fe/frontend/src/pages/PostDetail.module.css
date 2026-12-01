@@ -1,0 +1,123 @@
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  margin-bottom: var(--spacing-16);
+  color: var(--color-foreground-neutral-tertiary);
+  min-width: 0;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-foreground-neutral-primary);
+}
+
+.crumbCurrent {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  padding-bottom: var(--spacing-24);
+  border-bottom: 1px solid var(--color-line-neutral-tertiary);
+}
+
+.title {
+  color: var(--color-foreground-neutral-strong);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  margin-top: var(--spacing-4);
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dimension-40);
+  height: var(--dimension-40);
+  border-radius: var(--radius-50pct);
+  background: var(--color-surface-brand-primary);
+  color: var(--color-static-white);
+}
+
+.metaText {
+  display: flex;
+  flex-direction: column;
+}
+
+.author {
+  color: var(--color-foreground-neutral-primary);
+}
+
+.dates {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.content {
+  color: var(--color-foreground-neutral-primary);
+  white-space: pre-wrap;
+}
+
+.reference {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  padding: var(--spacing-14) var(--spacing-16);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-neutral-tertiary);
+  border: 1px solid var(--color-line-neutral-tertiary);
+}
+
+.refLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.refLink {
+  color: var(--color-foreground-brand-primary);
+  word-break: break-all;
+}
+
+.refLink:hover {
+  text-decoration: underline;
+}
+
+.refText {
+  color: var(--color-foreground-neutral-secondary);
+  word-break: break-all;
+}
+
+.back {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  margin: var(--spacing-16) 0 var(--spacing-40);
+}
+
+.back > :last-child:not(:first-child) {
+  flex: 0 1 28rem;
+}
+
+@media (max-width: 767px) {
+  .article {
+    gap: var(--spacing-24);
+  }
+}

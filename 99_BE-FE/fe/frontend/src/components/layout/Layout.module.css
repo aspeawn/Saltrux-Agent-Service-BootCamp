@@ -1,0 +1,247 @@
+/* 분기점: --breakpoint-sm 768px, --breakpoint-md 992px (미디어 쿼리에는 변수를 쓸 수 없어 값을 적는다) */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.skip {
+  position: absolute;
+  left: var(--spacing-16);
+  top: calc(-1 * var(--spacing-64));
+  z-index: var(--z-index-modal);
+  padding: var(--spacing-8) var(--spacing-16);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-brand-primary);
+  color: var(--color-static-white);
+}
+
+.skip:focus {
+  top: var(--spacing-16);
+}
+
+/* ---- 머리글 ---- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-surface-neutral-primary);
+  border-bottom: 1px solid var(--color-line-neutral-tertiary);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-24);
+  max-width: var(--breakpoint-lg);
+  height: var(--dimension-64);
+  margin: 0 auto;
+  padding: 0 var(--spacing-24);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+  color: var(--color-foreground-neutral-primary);
+}
+
+.logoMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dimension-36);
+  height: var(--dimension-36);
+  border-radius: var(--radius-10);
+  background: var(--color-surface-brand-primary);
+  color: var(--color-static-white);
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.logoSub {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex: 1;
+  min-width: 0;
+}
+
+.navLink {
+  padding: var(--spacing-8) var(--spacing-14);
+  border-radius: var(--radius-10);
+  color: var(--color-foreground-neutral-secondary);
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.navLink:hover {
+  background: var(--color-surface-neutral-secondary);
+  color: var(--color-foreground-neutral-primary);
+}
+
+.active,
+.active:hover {
+  background: var(--color-surface-brand-subtle);
+  color: var(--color-foreground-brand-primary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  flex-shrink: 0;
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dimension-36);
+  height: var(--dimension-36);
+  border: 0;
+  border-radius: var(--radius-10);
+  background: var(--color-surface-neutral-tertiary);
+  color: var(--color-foreground-neutral-secondary);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.iconButton:hover {
+  background: var(--color-surface-neutral-secondary);
+  color: var(--color-foreground-neutral-primary);
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dimension-32);
+  height: var(--dimension-32);
+  border-radius: var(--radius-50pct);
+  background: var(--color-surface-brand-primary);
+  color: var(--color-static-white);
+}
+
+.userText {
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  color: var(--color-foreground-neutral-primary);
+}
+
+.email {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+/* ---- 본문 ---- */
+
+.main {
+  flex: 1;
+  width: 100%;
+}
+
+/* 건너뛰기로 옮겨 온 포커스는 본문 전체에 테두리를 그리지 않는다 */
+.main:focus {
+  outline: none;
+}
+
+/* ---- 바닥글 ---- */
+
+.footer {
+  margin-top: var(--spacing-80);
+  background: var(--color-background-neutral-primary);
+  border-top: 1px solid var(--color-line-neutral-tertiary);
+}
+
+.footerInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+  max-width: var(--breakpoint-lg);
+  margin: 0 auto;
+  padding: var(--spacing-48) var(--spacing-24);
+}
+
+.footerBrand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  max-width: 26rem;
+}
+
+.footerLogo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.footerLogo .logoMark {
+  width: var(--dimension-28);
+  height: var(--dimension-28);
+  border-radius: var(--radius-8);
+}
+
+.footerDesc {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.copyright {
+  color: var(--color-foreground-neutral-quaternary);
+}
+
+/* ---- 좁은 화면 ---- */
+
+@media (max-width: 991px) {
+  .headerInner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: var(--spacing-12);
+    gap: var(--spacing-12) var(--spacing-16);
+  }
+
+  .logo {
+    flex: 1;
+  }
+
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+    overflow-x: auto;
+    padding-bottom: var(--spacing-8);
+    scrollbar-width: none;
+  }
+
+  .userText {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .headerInner,
+  .footerInner {
+    padding-left: var(--spacing-16);
+    padding-right: var(--spacing-16);
+  }
+}

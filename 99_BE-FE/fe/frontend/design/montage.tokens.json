@@ -1,0 +1,4353 @@
+{
+  "meta": {
+    "source": {
+      "theme": "montage-web main/packages/theme/src/theme (@montage-ui/theme 4.4.0)",
+      "typographyNaming": "montage-web main/packages/core/src/components/typography/style.ts",
+      "radius": "montage-web main/packages/core/src/components/**/style.ts",
+      "colorUsage": "montage-web main/docs/src/features/docs/components/foundations/colors/semantic/index.tsx",
+      "font": "montage-web main/packages/core/scripts/reset.mjs"
+    },
+    "alpha": "addHexOpacity(hex, a) = hex의 앞 7자리(#RRGGBB) + round(a * 255)의 2자리 대문자 16진수. 입력에 알파가 있어도 곱하지 않고 교체한다.",
+    "radiusNotes": {
+      "excludedKeywords": {
+        "inherit": 27
+      },
+      "excludedExpressions": [
+        {
+          "at": "avatar/style.ts:119",
+          "expr": "${ typeof rounded === 'number' ? `${rounded}px` : rounded }"
+        },
+        {
+          "at": "avatar/style.ts:124",
+          "expr": "${ typeof rounded === 'number' ? `${rounded + 8}px` : `calc(${rounded} + 8px)` }"
+        },
+        {
+          "at": "avatar/style.ts:133",
+          "expr": "${ typeof rounded === 'number' ? `${rounded + 8}px` : `calc(${rounded} + 8px)` }"
+        },
+        {
+          "at": "icon-button/style.ts:111",
+          "expr": "${nearestRadiusToken(theme, box * RADIUS_RATIO)}"
+        },
+        {
+          "at": "icon-button/style.ts:131",
+          "expr": "${theme.radius[preset.radius]}"
+        },
+        {
+          "at": "icon-button/style.ts:166",
+          "expr": "${radius}"
+        },
+        {
+          "at": "skeleton/style.ts:146",
+          "expr": "${toCssValue(radius)}"
+        },
+        {
+          "at": "text-field/style.ts:293",
+          "expr": "var(--text-field-button-radius)"
+        }
+      ],
+      "runtimeRules": [
+        "icon-button 숫자 size: nearestRadiusToken(theme, box * 0.3)로 가장 가까운 theme.radius 선택",
+        "avatar 숫자 size: Math.ceil((size * 0.25) / 2) * 2 + 2, ::before와 interaction 영역은 +8px"
+      ],
+      "themeRadiusValuesNotFoundInStyles": [
+        {
+          "key": "4",
+          "value": "4px"
+        },
+        {
+          "key": "20",
+          "value": "20px"
+        },
+        {
+          "key": "28",
+          "value": "28px"
+        }
+      ]
+    }
+  },
+  "color": {
+    "semantic": {
+      "static": {
+        "white": {
+          "light": "#ffffff",
+          "dark": "#ffffff",
+          "usage": "테마가 바뀌어도 흰색을 유지해 해당 요소에 대비를 줄 때",
+          "source": {
+            "light": {
+              "ref": "atomic.common.100"
+            },
+            "dark": {
+              "ref": "atomic.common.100"
+            }
+          },
+          "usedBy": [
+            "avatar",
+            "button",
+            "card",
+            "checkbox",
+            "date-calendar",
+            "date-range-calendar",
+            "icon-button",
+            "page-counter",
+            "pagination-dots",
+            "play-badge",
+            "progress-tracker",
+            "push-badge",
+            "radio",
+            "section-message",
+            "snackbar",
+            "stepper",
+            "switch",
+            "text-field",
+            "toast"
+          ]
+        },
+        "black": {
+          "light": "#000000",
+          "dark": "#000000",
+          "usage": "테마가 바뀌어도 검정을 유지해 해당 요소에 대비를 줄 때",
+          "source": {
+            "light": {
+              "ref": "atomic.common.0"
+            },
+            "dark": {
+              "ref": "atomic.common.0"
+            }
+          },
+          "usedBy": [
+            "card",
+            "icon-button",
+            "page-counter",
+            "progress-tracker",
+            "stepper"
+          ]
+        }
+      },
+      "foreground": {
+        "neutral": {
+          "primary": {
+            "light": "#171719",
+            "dark": "#F7F7F8",
+            "usage": "텍스트·아이콘 기본색, 정보 위계 1단계",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.10"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.99"
+              }
+            },
+            "usedBy": [
+              "accordion",
+              "alert",
+              "button",
+              "checkbox",
+              "chip",
+              "date-calendar",
+              "date-range-calendar",
+              "fallback-view",
+              "filter-button",
+              "icon-button",
+              "list",
+              "modal",
+              "pagination",
+              "pagination-dots",
+              "popover",
+              "progress-tracker",
+              "radio",
+              "scroll-area",
+              "search-field",
+              "section-message",
+              "segmented-control",
+              "select",
+              "slider",
+              "stepper",
+              "switch",
+              "table",
+              "text-area",
+              "text-button",
+              "text-field",
+              "time-view",
+              "top-navigation",
+              "with-interaction"
+            ]
+          },
+          "strong": {
+            "light": "#000000",
+            "dark": "#ffffff",
+            "usage": "대비가 가장 높아야 하는 텍스트·아이콘",
+            "source": {
+              "light": {
+                "ref": "atomic.common.0"
+              },
+              "dark": {
+                "ref": "atomic.common.100"
+              }
+            },
+            "usedBy": [
+              "category",
+              "modal",
+              "section-header",
+              "tab",
+              "top-navigation"
+            ]
+          },
+          "secondary": {
+            "light": "#2E2F33E0",
+            "dark": "#C2C4C8E0",
+            "usage": "텍스트·아이콘, 정보 위계 2단계",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.22",
+                "alpha": 0.88,
+                "alphaSource": "opacity.88"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.90",
+                "alpha": 0.88,
+                "alphaSource": "opacity.88"
+              }
+            },
+            "usedBy": [
+              "accordion",
+              "avatar-group",
+              "button",
+              "fallback-view",
+              "label",
+              "list",
+              "pagination",
+              "popover",
+              "section-message",
+              "table"
+            ]
+          },
+          "tertiary": {
+            "light": "#37383C9C",
+            "dark": "#AEB0B69C",
+            "usage": "텍스트·아이콘, 정보 위계 3단계",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.25",
+                "alpha": 0.61,
+                "alphaSource": "opacity.61"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.80",
+                "alpha": 0.61,
+                "alphaSource": "opacity.61"
+              }
+            },
+            "usedBy": [
+              "action-area",
+              "alert",
+              "autocomplete",
+              "card",
+              "content-badge",
+              "date-calendar",
+              "date-range-calendar",
+              "form-control",
+              "list",
+              "menu",
+              "modal",
+              "pagination",
+              "popover",
+              "progress-tracker",
+              "search-field",
+              "section-header",
+              "section-message",
+              "segmented-control",
+              "select",
+              "stepper",
+              "tab",
+              "text-area",
+              "text-button",
+              "text-field"
+            ]
+          },
+          "quaternary": {
+            "light": "#37383C47",
+            "dark": "#AEB0B647",
+            "usage": "텍스트·아이콘, 정보 위계 4단계",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.25",
+                "alpha": 0.28,
+                "alphaSource": "opacity.28"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.80",
+                "alpha": 0.28,
+                "alphaSource": "opacity.28"
+              }
+            },
+            "usedBy": [
+              "check-mark",
+              "date-calendar",
+              "date-range-calendar",
+              "list",
+              "list-card",
+              "menu",
+              "search-field",
+              "section-header",
+              "section-message",
+              "stepper",
+              "tab",
+              "text-button",
+              "text-field",
+              "toggle-icon"
+            ]
+          },
+          "inverse": {
+            "light": "#F7F7F8",
+            "dark": "#171719",
+            "usage": "반전된 배경 위의 텍스트·아이콘",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.99"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.10"
+              }
+            },
+            "usedBy": [
+              "category",
+              "tooltip"
+            ]
+          }
+        },
+        "brand": {
+          "primary": {
+            "light": "#0066FF",
+            "dark": "#3385FF",
+            "usage": "브랜드색 텍스트·아이콘",
+            "source": {
+              "light": {
+                "ref": "atomic.blue.50"
+              },
+              "dark": {
+                "ref": "atomic.blue.60"
+              }
+            },
+            "usedBy": [
+              "bottom-navigation",
+              "button",
+              "check-mark",
+              "chip",
+              "date-calendar",
+              "date-range-calendar",
+              "filter-button",
+              "list",
+              "loading",
+              "search-field",
+              "section-message",
+              "text-area",
+              "text-button",
+              "text-field",
+              "toggle-icon"
+            ]
+          },
+          "inverse": {
+            "light": "#3385FF",
+            "dark": "#0066FF",
+            "usage": "반전된 배경 위의 브랜드색 텍스트·아이콘",
+            "source": {
+              "light": {
+                "ref": "atomic.blue.60"
+              },
+              "dark": {
+                "ref": "atomic.blue.50"
+              }
+            },
+            "usedBy": []
+          }
+        },
+        "positive": {
+          "primary": {
+            "light": "#00BF40",
+            "dark": "#1ED45A",
+            "usage": "긍정 상태를 나타내는 텍스트·아이콘",
+            "source": {
+              "light": {
+                "ref": "atomic.green.50"
+              },
+              "dark": {
+                "ref": "atomic.green.60"
+              }
+            },
+            "usedBy": [
+              "section-message",
+              "text-field"
+            ]
+          }
+        },
+        "cautionary": {
+          "primary": {
+            "light": "#FF9200",
+            "dark": "#FFA938",
+            "usage": "주의 상태를 나타내는 텍스트·아이콘",
+            "source": {
+              "light": {
+                "ref": "atomic.orange.50"
+              },
+              "dark": {
+                "ref": "atomic.orange.60"
+              }
+            },
+            "usedBy": [
+              "section-message"
+            ]
+          }
+        },
+        "negative": {
+          "primary": {
+            "light": "#FF4242",
+            "dark": "#FF6363",
+            "usage": "부정·오류 상태를 나타내는 텍스트·아이콘",
+            "source": {
+              "light": {
+                "ref": "atomic.red.50"
+              },
+              "dark": {
+                "ref": "atomic.red.60"
+              }
+            },
+            "usedBy": [
+              "alert",
+              "form-control",
+              "label",
+              "section-message",
+              "select"
+            ]
+          },
+          "strong": {
+            "light": "#E52222",
+            "dark": "#FF6363",
+            "usage": "더 강한 대비가 필요한 부정·오류 텍스트·아이콘",
+            "source": {
+              "light": {
+                "ref": "atomic.red.40"
+              },
+              "dark": {
+                "ref": "atomic.red.60"
+              }
+            },
+            "usedBy": [
+              "button"
+            ]
+          }
+        },
+        "disable": {
+          "primary": {
+            "light": "#37383C29",
+            "dark": "#989BA229",
+            "usage": "상호작용이 불가능한 비활성 상태의 전경 요소",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.25",
+                "alpha": 0.16,
+                "alphaSource": "opacity.16"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.70",
+                "alpha": 0.16,
+                "alphaSource": "opacity.16"
+              }
+            },
+            "usedBy": [
+              "accordion",
+              "button",
+              "checkbox",
+              "chip",
+              "date-calendar",
+              "date-range-calendar",
+              "filter-button",
+              "icon-button",
+              "list",
+              "menu",
+              "pagination",
+              "radio",
+              "search-field",
+              "section-header",
+              "select",
+              "slider",
+              "tab",
+              "text-area",
+              "text-button",
+              "text-field",
+              "toggle-icon"
+            ]
+          }
+        },
+        "inactive": {
+          "primary": {
+            "light": "#989BA2",
+            "dark": "#5A5C63",
+            "usage": "선택·활성화되지 않은 상호작용 요소의 전경",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.70"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.40"
+              }
+            },
+            "usedBy": [
+              "bottom-navigation"
+            ]
+          }
+        },
+        "accent": {
+          "lime": {
+            "light": "#429E00",
+            "dark": "#58CF04",
+            "usage": "대비를 명확히 해야 하는 앞쪽 요소의 강조색 (lime)",
+            "source": {
+              "light": {
+                "ref": "atomic.lime.37"
+              },
+              "dark": {
+                "ref": "atomic.lime.50"
+              }
+            },
+            "usedBy": []
+          },
+          "cyan": {
+            "light": "#0098B2",
+            "dark": "#00BDDE",
+            "usage": "대비를 명확히 해야 하는 앞쪽 요소의 강조색 (cyan)",
+            "source": {
+              "light": {
+                "ref": "atomic.cyan.40"
+              },
+              "dark": {
+                "ref": "atomic.cyan.50"
+              }
+            },
+            "usedBy": [
+              "content-badge"
+            ]
+          },
+          "lightBlue": {
+            "light": "#008DCF",
+            "dark": "#00AEFF",
+            "usage": "대비를 명확히 해야 하는 앞쪽 요소의 강조색 (lightBlue)",
+            "source": {
+              "light": {
+                "ref": "atomic.lightBlue.40"
+              },
+              "dark": {
+                "ref": "atomic.lightBlue.50"
+              }
+            },
+            "usedBy": []
+          },
+          "violet": {
+            "light": "#5B37ED",
+            "dark": "#9E86FC",
+            "usage": "대비를 명확히 해야 하는 앞쪽 요소의 강조색 (violet)",
+            "source": {
+              "light": {
+                "ref": "atomic.violet.45"
+              },
+              "dark": {
+                "ref": "atomic.violet.70"
+              }
+            },
+            "usedBy": []
+          },
+          "purple": {
+            "light": "#AD36E3",
+            "dark": "#D478FF",
+            "usage": "대비를 명확히 해야 하는 앞쪽 요소의 강조색 (purple)",
+            "source": {
+              "light": {
+                "ref": "atomic.purple.40"
+              },
+              "dark": {
+                "ref": "atomic.purple.60"
+              }
+            },
+            "usedBy": []
+          },
+          "pink": {
+            "light": "#E846CD",
+            "dark": "#FA73E3",
+            "usage": "대비를 명확히 해야 하는 앞쪽 요소의 강조색 (pink)",
+            "source": {
+              "light": {
+                "ref": "atomic.pink.46"
+              },
+              "dark": {
+                "ref": "atomic.pink.60"
+              }
+            },
+            "usedBy": []
+          }
+        }
+      },
+      "background": {
+        "neutral": {
+          "primary": {
+            "light": "#ffffff",
+            "dark": "#1B1C1E",
+            "usage": "일반 화면의 기본 배경",
+            "source": {
+              "light": {
+                "ref": "atomic.common.100"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.15"
+              }
+            },
+            "usedBy": [
+              "avatar",
+              "avatar-group",
+              "checkbox",
+              "push-badge",
+              "radio",
+              "section-message",
+              "slider",
+              "snackbar",
+              "theme-provider/index.tsx",
+              "utils/framed-style.ts"
+            ]
+          },
+          "secondary": {
+            "light": "#F7F7F8",
+            "dark": "#0F0F10",
+            "usage": "카드처럼 요소와 배경을 분명히 구분해 대비를 줄 때의 배경",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.99"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.5"
+              }
+            },
+            "usedBy": []
+          }
+        }
+      },
+      "surface": {
+        "neutral": {
+          "primary": {
+            "light": "#ffffff",
+            "dark": "#1B1C1E",
+            "usage": "패널 등 요소의 기본 표면",
+            "source": {
+              "light": {
+                "ref": "atomic.common.100"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.15"
+              }
+            },
+            "usedBy": []
+          },
+          "secondary": {
+            "light": "#70737C14",
+            "dark": "#70737C38",
+            "usage": "배경과의 구분 정도를 조절하는 반투명 표면 (Secondary)",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.50",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.50",
+                "alpha": 0.22,
+                "alphaSource": "opacity.22"
+              }
+            },
+            "usedBy": [
+              "button",
+              "content-badge",
+              "icon-button",
+              "list",
+              "progress-indicator",
+              "progress-step-indicator",
+              "search-field",
+              "segmented-control",
+              "skeleton"
+            ]
+          },
+          "tertiary": {
+            "light": "#70737C0D",
+            "dark": "#70737C1F",
+            "usage": "배경과의 구분 정도를 조절하는 반투명 표면 (Tertiary)",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.50",
+                "alpha": 0.05,
+                "alphaSource": "opacity.5"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.50",
+                "alpha": 0.12,
+                "alphaSource": "opacity.12"
+              }
+            },
+            "usedBy": [
+              "chip",
+              "filter-button",
+              "icon-button",
+              "search-field",
+              "select",
+              "skeleton",
+              "tab",
+              "table",
+              "text-area",
+              "text-field"
+            ]
+          },
+          "strong": {
+            "light": "#70737C29",
+            "dark": "#70737C47",
+            "usage": "배경과의 구분 정도를 조절하는 반투명 표면 (Strong)",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.50",
+                "alpha": 0.16,
+                "alphaSource": "opacity.16"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.50",
+                "alpha": 0.28,
+                "alphaSource": "opacity.28"
+              }
+            },
+            "usedBy": [
+              "avatar",
+              "modal",
+              "progress-tracker",
+              "scroll-area",
+              "slider",
+              "stepper",
+              "switch"
+            ]
+          },
+          "inverse": {
+            "light": "#1B1C1E",
+            "dark": "#ffffff",
+            "usage": "반전된 표면",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.15"
+              },
+              "dark": {
+                "ref": "atomic.common.100"
+              }
+            },
+            "usedBy": [
+              "snackbar",
+              "toast",
+              "tooltip"
+            ]
+          }
+        },
+        "elevated": {
+          "primary": {
+            "light": "#ffffff",
+            "dark": "#212225",
+            "usage": "모달처럼 층위가 있는 화면의 표면 (primary)",
+            "source": {
+              "light": {
+                "ref": "atomic.common.100"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.17"
+              }
+            },
+            "usedBy": [
+              "action-area",
+              "alert",
+              "autocomplete",
+              "date-calendar",
+              "date-picker",
+              "date-range-calendar",
+              "date-range-picker",
+              "menu",
+              "modal",
+              "picker-action-area",
+              "popover",
+              "segmented-control",
+              "time-picker",
+              "top-navigation"
+            ]
+          },
+          "secondary": {
+            "light": "#F7F7F8",
+            "dark": "#141415",
+            "usage": "모달처럼 층위가 있는 화면의 표면 (secondary)",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.99"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.7"
+              }
+            },
+            "usedBy": []
+          }
+        },
+        "brand": {
+          "primary": {
+            "light": "#0066FF",
+            "dark": "#3385FF",
+            "usage": "화면에서 가장 중요한 요소의 브랜드 표면 (Primary)",
+            "source": {
+              "light": {
+                "ref": "atomic.blue.50"
+              },
+              "dark": {
+                "ref": "atomic.blue.60"
+              }
+            },
+            "usedBy": [
+              "button",
+              "checkbox",
+              "date-calendar",
+              "date-range-calendar",
+              "filter-button",
+              "icon-button",
+              "progress-indicator",
+              "progress-step-indicator",
+              "progress-tracker",
+              "push-badge",
+              "radio",
+              "round-checkbox",
+              "section-message",
+              "slider",
+              "snackbar",
+              "stepper",
+              "switch",
+              "text-button",
+              "time-view",
+              "toast",
+              "tooltip"
+            ]
+          },
+          "strong": {
+            "light": "#005EEB",
+            "dark": "#1A75FF",
+            "usage": "화면에서 가장 중요한 요소의 브랜드 표면 (Strong)",
+            "source": {
+              "light": {
+                "ref": "atomic.blue.45"
+              },
+              "dark": {
+                "ref": "atomic.blue.55"
+              }
+            },
+            "usedBy": []
+          },
+          "heavy": {
+            "light": "#0054D1",
+            "dark": "#0066FF",
+            "usage": "화면에서 가장 중요한 요소의 브랜드 표면 (Heavy)",
+            "source": {
+              "light": {
+                "ref": "atomic.blue.40"
+              },
+              "dark": {
+                "ref": "atomic.blue.50"
+              }
+            },
+            "usedBy": []
+          },
+          "subtle": {
+            "light": "#0066FF0D",
+            "dark": "#3385FF0D",
+            "usage": "옅은 브랜드 배경",
+            "source": {
+              "light": {
+                "ref": "atomic.blue.50",
+                "alpha": 0.05,
+                "alphaSource": "opacity.5"
+              },
+              "dark": {
+                "ref": "atomic.blue.60",
+                "alpha": 0.05,
+                "alphaSource": "opacity.5"
+              }
+            },
+            "usedBy": [
+              "chip",
+              "filter-button"
+            ]
+          }
+        },
+        "positive": {
+          "primary": {
+            "light": "#00BF4014",
+            "dark": "#1ED45A14",
+            "usage": "긍정 상태를 나타내는 배경",
+            "source": {
+              "light": {
+                "ref": "atomic.green.50",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              },
+              "dark": {
+                "ref": "atomic.green.60",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              }
+            },
+            "usedBy": []
+          }
+        },
+        "cautionary": {
+          "primary": {
+            "light": "#FF920014",
+            "dark": "#FFA93814",
+            "usage": "주의 상태를 나타내는 배경",
+            "source": {
+              "light": {
+                "ref": "atomic.orange.50",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              },
+              "dark": {
+                "ref": "atomic.orange.60",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              }
+            },
+            "usedBy": []
+          }
+        },
+        "negative": {
+          "primary": {
+            "light": "#FF424214",
+            "dark": "#FF636314",
+            "usage": "부정·오류 상태를 나타내는 배경",
+            "source": {
+              "light": {
+                "ref": "atomic.red.50",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              },
+              "dark": {
+                "ref": "atomic.red.60",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              }
+            },
+            "usedBy": []
+          },
+          "strong": {
+            "light": "#FF42421F",
+            "dark": "#FF636338",
+            "usage": "더 강하게 강조하는 부정·오류 배경",
+            "source": {
+              "light": {
+                "ref": "atomic.red.50",
+                "alpha": 0.12,
+                "alphaSource": "opacity.12"
+              },
+              "dark": {
+                "ref": "atomic.red.60",
+                "alpha": 0.22,
+                "alphaSource": "opacity.22"
+              }
+            },
+            "usedBy": [
+              "button"
+            ]
+          }
+        },
+        "disable": {
+          "primary": {
+            "light": "#F4F4F5",
+            "dark": "#2E2F33",
+            "usage": "상호작용이 불가능한 비활성 상태의 표면",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.98"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.22"
+              }
+            },
+            "usedBy": [
+              "button",
+              "chip",
+              "filter-button",
+              "slider"
+            ]
+          }
+        },
+        "accent": {
+          "lime": {
+            "light": "#58CF0414",
+            "dark": "#6BE01614",
+            "usage": "대비를 명확히 해야 하는 뒤쪽 요소(배경)의 강조색 (lime)",
+            "source": {
+              "light": {
+                "ref": "atomic.lime.50",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              },
+              "dark": {
+                "ref": "atomic.lime.60",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              }
+            },
+            "usedBy": []
+          },
+          "limeOpaque": {
+            "light": "#58CF04",
+            "dark": "#6BE016",
+            "usage": "표면이 겹칠 때 쓰는 불투명 강조 배경 (lime)",
+            "source": {
+              "light": {
+                "ref": "atomic.lime.50"
+              },
+              "dark": {
+                "ref": "atomic.lime.60"
+              }
+            },
+            "usedBy": []
+          },
+          "cyan": {
+            "light": "#00BDDE14",
+            "dark": "#28D0ED14",
+            "usage": "대비를 명확히 해야 하는 뒤쪽 요소(배경)의 강조색 (cyan)",
+            "source": {
+              "light": {
+                "ref": "atomic.cyan.50",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              },
+              "dark": {
+                "ref": "atomic.cyan.60",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              }
+            },
+            "usedBy": []
+          },
+          "cyanOpaque": {
+            "light": "#00BDDE",
+            "dark": "#28D0ED",
+            "usage": "표면이 겹칠 때 쓰는 불투명 강조 배경 (cyan)",
+            "source": {
+              "light": {
+                "ref": "atomic.cyan.50"
+              },
+              "dark": {
+                "ref": "atomic.cyan.60"
+              }
+            },
+            "usedBy": []
+          },
+          "lightBlue": {
+            "light": "#00AEFF14",
+            "dark": "#3DC2FF14",
+            "usage": "대비를 명확히 해야 하는 뒤쪽 요소(배경)의 강조색 (lightBlue)",
+            "source": {
+              "light": {
+                "ref": "atomic.lightBlue.50",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              },
+              "dark": {
+                "ref": "atomic.lightBlue.60",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              }
+            },
+            "usedBy": []
+          },
+          "lightBlueOpaque": {
+            "light": "#00AEFF",
+            "dark": "#3DC2FF",
+            "usage": "표면이 겹칠 때 쓰는 불투명 강조 배경 (lightBlue)",
+            "source": {
+              "light": {
+                "ref": "atomic.lightBlue.50"
+              },
+              "dark": {
+                "ref": "atomic.lightBlue.60"
+              }
+            },
+            "usedBy": []
+          },
+          "violet": {
+            "light": "#6541F214",
+            "dark": "#7D5EF714",
+            "usage": "대비를 명확히 해야 하는 뒤쪽 요소(배경)의 강조색 (violet)",
+            "source": {
+              "light": {
+                "ref": "atomic.violet.50",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              },
+              "dark": {
+                "ref": "atomic.violet.60",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              }
+            },
+            "usedBy": []
+          },
+          "violetOpaque": {
+            "light": "#6541F2",
+            "dark": "#7D5EF7",
+            "usage": "표면이 겹칠 때 쓰는 불투명 강조 배경 (violet)",
+            "source": {
+              "light": {
+                "ref": "atomic.violet.50"
+              },
+              "dark": {
+                "ref": "atomic.violet.60"
+              }
+            },
+            "usedBy": []
+          },
+          "purple": {
+            "light": "#CB59FF14",
+            "dark": "#D478FF14",
+            "usage": "대비를 명확히 해야 하는 뒤쪽 요소(배경)의 강조색 (purple)",
+            "source": {
+              "light": {
+                "ref": "atomic.purple.50",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              },
+              "dark": {
+                "ref": "atomic.purple.60",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              }
+            },
+            "usedBy": []
+          },
+          "purpleOpaque": {
+            "light": "#CB59FF",
+            "dark": "#D478FF",
+            "usage": "표면이 겹칠 때 쓰는 불투명 강조 배경 (purple)",
+            "source": {
+              "light": {
+                "ref": "atomic.purple.50"
+              },
+              "dark": {
+                "ref": "atomic.purple.60"
+              }
+            },
+            "usedBy": []
+          },
+          "pink": {
+            "light": "#F553DA14",
+            "dark": "#FA73E314",
+            "usage": "대비를 명확히 해야 하는 뒤쪽 요소(배경)의 강조색 (pink)",
+            "source": {
+              "light": {
+                "ref": "atomic.pink.50",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              },
+              "dark": {
+                "ref": "atomic.pink.60",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              }
+            },
+            "usedBy": []
+          },
+          "pinkOpaque": {
+            "light": "#F553DA",
+            "dark": "#FA73E3",
+            "usage": "표면이 겹칠 때 쓰는 불투명 강조 배경 (pink)",
+            "source": {
+              "light": {
+                "ref": "atomic.pink.50"
+              },
+              "dark": {
+                "ref": "atomic.pink.60"
+              }
+            },
+            "usedBy": []
+          }
+        }
+      },
+      "line": {
+        "neutral": {
+          "primary": {
+            "light": "#70737C38",
+            "dark": "#70737C52",
+            "usage": "요소를 구분하는 반투명 구분선·테두리 (primary)",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.50",
+                "alpha": 0.22,
+                "alphaSource": "opacity.22"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.50",
+                "alpha": 0.32,
+                "alphaSource": "literal"
+              }
+            },
+            "usedBy": [
+              "checkbox",
+              "content-badge",
+              "divider",
+              "progress-tracker",
+              "radio"
+            ]
+          },
+          "primaryOpaque": {
+            "light": "#E1E2E4",
+            "dark": "#37383C",
+            "usage": "선이 겹칠 때 쓰는 불투명 구분선·테두리 (primary)",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.96"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.25"
+              }
+            },
+            "usedBy": [
+              "loading"
+            ]
+          },
+          "secondary": {
+            "light": "#70737C29",
+            "dark": "#70737C47",
+            "usage": "요소를 구분하는 반투명 구분선·테두리 (secondary)",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.50",
+                "alpha": 0.16,
+                "alphaSource": "opacity.16"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.50",
+                "alpha": 0.28,
+                "alphaSource": "opacity.28"
+              }
+            },
+            "usedBy": [
+              "button",
+              "chip",
+              "filter-button",
+              "icon-button",
+              "pagination-dots",
+              "search-field",
+              "section-header",
+              "select",
+              "text-area",
+              "text-field",
+              "thumbnail",
+              "utils/framed-style.ts"
+            ]
+          },
+          "secondaryOpaque": {
+            "light": "#EAEBEC",
+            "dark": "#333438",
+            "usage": "선이 겹칠 때 쓰는 불투명 구분선·테두리 (secondary)",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.97"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.23"
+              }
+            },
+            "usedBy": [
+              "autocomplete",
+              "date-picker",
+              "date-range-picker",
+              "menu",
+              "table",
+              "time-picker"
+            ]
+          },
+          "tertiary": {
+            "light": "#70737C14",
+            "dark": "#70737C38",
+            "usage": "요소를 구분하는 반투명 구분선·테두리 (tertiary)",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.50",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.50",
+                "alpha": 0.22,
+                "alphaSource": "opacity.22"
+              }
+            },
+            "usedBy": [
+              "accordion",
+              "action-area",
+              "avatar",
+              "bottom-navigation",
+              "list",
+              "search-field",
+              "select",
+              "tab",
+              "text-area",
+              "text-field"
+            ]
+          },
+          "tertiaryOpaque": {
+            "light": "#F4F4F5",
+            "dark": "#2E2F33",
+            "usage": "선이 겹칠 때 쓰는 불투명 구분선·테두리 (tertiary)",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.98"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.22"
+              }
+            },
+            "usedBy": [
+              "menu",
+              "picker-action-area"
+            ]
+          }
+        },
+        "brand": {
+          "primary": {
+            "light": "#0066FF47",
+            "dark": "#3385FF47",
+            "usage": "브랜드색 테두리 (Primary)",
+            "source": {
+              "light": {
+                "ref": "atomic.blue.50",
+                "alpha": 0.28,
+                "alphaSource": "opacity.28"
+              },
+              "dark": {
+                "ref": "atomic.blue.60",
+                "alpha": 0.28,
+                "alphaSource": "opacity.28"
+              }
+            },
+            "usedBy": [
+              "chip",
+              "filter-button"
+            ]
+          },
+          "strong": {
+            "light": "#0066FF6E",
+            "dark": "#3385FF6E",
+            "usage": "브랜드색 테두리 (Strong)",
+            "source": {
+              "light": {
+                "ref": "atomic.blue.50",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              },
+              "dark": {
+                "ref": "atomic.blue.60",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              }
+            },
+            "usedBy": [
+              "category",
+              "select",
+              "text-area",
+              "text-field"
+            ]
+          },
+          "focus": {
+            "light": "#0066FF1F",
+            "dark": "#3385FF1F",
+            "usage": "상호작용 요소의 포커스 상태 테두리",
+            "source": {
+              "light": {
+                "ref": "atomic.blue.50",
+                "alpha": 0.12,
+                "alphaSource": "opacity.12"
+              },
+              "dark": {
+                "ref": "atomic.blue.60",
+                "alpha": 0.12,
+                "alphaSource": "opacity.12"
+              }
+            },
+            "usedBy": [
+              "select",
+              "text-area",
+              "text-field"
+            ]
+          }
+        },
+        "cautionary": {
+          "primary": {
+            "light": "#FF92006E",
+            "dark": "#FFA9386E",
+            "usage": "주의 상태를 나타내는 테두리",
+            "source": {
+              "light": {
+                "ref": "atomic.orange.50",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              },
+              "dark": {
+                "ref": "atomic.orange.60",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              }
+            },
+            "usedBy": []
+          }
+        },
+        "positive": {
+          "primary": {
+            "light": "#00BF406E",
+            "dark": "#1ED45A6E",
+            "usage": "긍정 상태를 나타내는 테두리",
+            "source": {
+              "light": {
+                "ref": "atomic.green.50",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              },
+              "dark": {
+                "ref": "atomic.green.60",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              }
+            },
+            "usedBy": []
+          }
+        },
+        "negative": {
+          "primary": {
+            "light": "#FF42426E",
+            "dark": "#FF63636E",
+            "usage": "부정·오류 상태를 나타내는 테두리 (Primary)",
+            "source": {
+              "light": {
+                "ref": "atomic.red.50",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              },
+              "dark": {
+                "ref": "atomic.red.60",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              }
+            },
+            "usedBy": [
+              "select",
+              "text-area",
+              "text-field",
+              "utils/framed-style.ts"
+            ]
+          },
+          "strong": {
+            "light": "#FF424285",
+            "dark": "#FF636385",
+            "usage": "부정·오류 상태를 나타내는 테두리 (Strong)",
+            "source": {
+              "light": {
+                "ref": "atomic.red.50",
+                "alpha": 0.52,
+                "alphaSource": "opacity.52"
+              },
+              "dark": {
+                "ref": "atomic.red.60",
+                "alpha": 0.52,
+                "alphaSource": "opacity.52"
+              }
+            },
+            "usedBy": [
+              "select",
+              "text-area",
+              "text-field"
+            ]
+          },
+          "focus": {
+            "light": "#FF42421F",
+            "dark": "#FF63631F",
+            "usage": "오류 상태 요소의 포커스 테두리",
+            "source": {
+              "light": {
+                "ref": "atomic.red.50",
+                "alpha": 0.12,
+                "alphaSource": "opacity.12"
+              },
+              "dark": {
+                "ref": "atomic.red.60",
+                "alpha": 0.12,
+                "alphaSource": "opacity.12"
+              }
+            },
+            "usedBy": [
+              "select",
+              "text-area",
+              "text-field"
+            ]
+          }
+        },
+        "accent": {
+          "lime": {
+            "light": "#429E006E",
+            "dark": "#58CF046E",
+            "usage": "대비를 명확히 해야 하는 강조 테두리 (lime)",
+            "source": {
+              "light": {
+                "ref": "atomic.lime.37",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              },
+              "dark": {
+                "ref": "atomic.lime.50",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              }
+            },
+            "usedBy": []
+          },
+          "cyan": {
+            "light": "#0098B26E",
+            "dark": "#00BDDE6E",
+            "usage": "대비를 명확히 해야 하는 강조 테두리 (cyan)",
+            "source": {
+              "light": {
+                "ref": "atomic.cyan.40",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              },
+              "dark": {
+                "ref": "atomic.cyan.50",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              }
+            },
+            "usedBy": []
+          },
+          "lightBlue": {
+            "light": "#008DCF6E",
+            "dark": "#00AEFF6E",
+            "usage": "대비를 명확히 해야 하는 강조 테두리 (lightBlue)",
+            "source": {
+              "light": {
+                "ref": "atomic.lightBlue.40",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              },
+              "dark": {
+                "ref": "atomic.lightBlue.50",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              }
+            },
+            "usedBy": []
+          },
+          "violet": {
+            "light": "#5B37ED6E",
+            "dark": "#9E86FC6E",
+            "usage": "대비를 명확히 해야 하는 강조 테두리 (violet)",
+            "source": {
+              "light": {
+                "ref": "atomic.violet.45",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              },
+              "dark": {
+                "ref": "atomic.violet.70",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              }
+            },
+            "usedBy": []
+          },
+          "purple": {
+            "light": "#AD36E36E",
+            "dark": "#D478FF6E",
+            "usage": "대비를 명확히 해야 하는 강조 테두리 (purple)",
+            "source": {
+              "light": {
+                "ref": "atomic.purple.40",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              },
+              "dark": {
+                "ref": "atomic.purple.60",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              }
+            },
+            "usedBy": []
+          },
+          "pink": {
+            "light": "#E846CD6E",
+            "dark": "#FA73E36E",
+            "usage": "대비를 명확히 해야 하는 강조 테두리 (pink)",
+            "source": {
+              "light": {
+                "ref": "atomic.pink.46",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              },
+              "dark": {
+                "ref": "atomic.pink.60",
+                "alpha": 0.43,
+                "alphaSource": "opacity.43"
+              }
+            },
+            "usedBy": []
+          }
+        }
+      },
+      "effect": {
+        "dimmer": {
+          "primary": {
+            "light": "#17171985",
+            "dark": "#171719BD",
+            "usage": "모달 등 층위가 생길 때 뒤 배경을 어둡게 덮는 색",
+            "source": {
+              "light": {
+                "ref": "atomic.coolNeutral.10",
+                "alpha": 0.52,
+                "alphaSource": "opacity.52"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.10",
+                "alpha": 0.74,
+                "alphaSource": "opacity.74"
+              }
+            },
+            "usedBy": [
+              "alert",
+              "modal"
+            ]
+          }
+        },
+        "transparent": {
+          "primary": {
+            "light": "#ffffff14",
+            "dark": "#2122259C",
+            "usage": "Chrome 효과에 쓰는 반투명 배경",
+            "source": {
+              "light": {
+                "ref": "atomic.common.100",
+                "alpha": 0.08,
+                "alphaSource": "opacity.8"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.17",
+                "alpha": 0.61,
+                "alphaSource": "opacity.61"
+              }
+            },
+            "usedBy": [
+              "search-field",
+              "select",
+              "text-area",
+              "text-field"
+            ]
+          },
+          "secondary": {
+            "light": "#ffffff47",
+            "dark": "#2122259C",
+            "usage": "Chrome 효과에 쓰는 반투명 배경 (Secondary, Android에서만 사용)",
+            "source": {
+              "light": {
+                "ref": "atomic.common.100",
+                "alpha": 0.28,
+                "alphaSource": "opacity.28"
+              },
+              "dark": {
+                "ref": "atomic.coolNeutral.17",
+                "alpha": 0.61,
+                "alphaSource": "opacity.61"
+              }
+            },
+            "usedBy": []
+          }
+        }
+      }
+    },
+    "atomic": {
+      "blue": {
+        "10": {
+          "light": "#001536",
+          "dark": "#001536",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#002966",
+          "dark": "#002966",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#003E9C",
+          "dark": "#003E9C",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "40": {
+          "light": "#0054D1",
+          "dark": "#0054D1",
+          "usage": "원본 팔레트. semantic 색 1곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:surface.brand.heavy"
+          ],
+          "usedBy": []
+        },
+        "45": {
+          "light": "#005EEB",
+          "dark": "#005EEB",
+          "usage": "원본 팔레트. semantic 색 1곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:surface.brand.strong"
+          ],
+          "usedBy": []
+        },
+        "50": {
+          "light": "#0066FF",
+          "dark": "#0066FF",
+          "usage": "원본 팔레트. semantic 색 8곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.brand.primary",
+            "dark:foreground.brand.inverse",
+            "light:surface.brand.primary",
+            "dark:surface.brand.heavy",
+            "light:surface.brand.subtle",
+            "light:line.brand.primary",
+            "light:line.brand.strong",
+            "light:line.brand.focus"
+          ],
+          "usedBy": []
+        },
+        "55": {
+          "light": "#1A75FF",
+          "dark": "#1A75FF",
+          "usage": "원본 팔레트. semantic 색 1곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:surface.brand.strong"
+          ],
+          "usedBy": []
+        },
+        "60": {
+          "light": "#3385FF",
+          "dark": "#3385FF",
+          "usage": "원본 팔레트. semantic 색 7곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.brand.primary",
+            "light:foreground.brand.inverse",
+            "dark:surface.brand.primary",
+            "dark:surface.brand.subtle",
+            "dark:line.brand.primary",
+            "dark:line.brand.strong",
+            "dark:line.brand.focus"
+          ],
+          "usedBy": []
+        },
+        "65": {
+          "light": "#4F95FF",
+          "dark": "#4F95FF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "70": {
+          "light": "#69A5FF",
+          "dark": "#69A5FF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "80": {
+          "light": "#9EC5FF",
+          "dark": "#9EC5FF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#C9DEFE",
+          "dark": "#C9DEFE",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#EAF2FE",
+          "dark": "#EAF2FE",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#F7FBFF",
+          "dark": "#F7FBFF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        }
+      },
+      "common": {
+        "0": {
+          "light": "#000000",
+          "dark": "#000000",
+          "usage": "원본 팔레트. semantic 색 3곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:static.black",
+            "dark:static.black",
+            "light:foreground.neutral.strong"
+          ],
+          "usedBy": []
+        },
+        "100": {
+          "light": "#ffffff",
+          "dark": "#ffffff",
+          "usage": "원본 팔레트. semantic 색 9곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:static.white",
+            "dark:static.white",
+            "dark:foreground.neutral.strong",
+            "light:background.neutral.primary",
+            "light:surface.neutral.primary",
+            "dark:surface.neutral.inverse",
+            "light:surface.elevated.primary",
+            "light:effect.transparent.primary",
+            "light:effect.transparent.secondary"
+          ],
+          "usedBy": []
+        }
+      },
+      "coolNeutral": {
+        "5": {
+          "light": "#0F0F10",
+          "dark": "#0F0F10",
+          "usage": "원본 팔레트. semantic 색 1곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:background.neutral.secondary"
+          ],
+          "usedBy": []
+        },
+        "7": {
+          "light": "#141415",
+          "dark": "#141415",
+          "usage": "원본 팔레트. semantic 색 1곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:surface.elevated.secondary"
+          ],
+          "usedBy": []
+        },
+        "10": {
+          "light": "#171719",
+          "dark": "#171719",
+          "usage": "원본 팔레트. semantic 색 4곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.neutral.primary",
+            "dark:foreground.neutral.inverse",
+            "light:effect.dimmer.primary",
+            "dark:effect.dimmer.primary"
+          ],
+          "usedBy": []
+        },
+        "15": {
+          "light": "#1B1C1E",
+          "dark": "#1B1C1E",
+          "usage": "원본 팔레트. semantic 색 3곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:background.neutral.primary",
+            "dark:surface.neutral.primary",
+            "light:surface.neutral.inverse"
+          ],
+          "usedBy": []
+        },
+        "17": {
+          "light": "#212225",
+          "dark": "#212225",
+          "usage": "원본 팔레트. semantic 색 3곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:surface.elevated.primary",
+            "dark:effect.transparent.primary",
+            "dark:effect.transparent.secondary"
+          ],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#292A2D",
+          "dark": "#292A2D",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "22": {
+          "light": "#2E2F33",
+          "dark": "#2E2F33",
+          "usage": "원본 팔레트. semantic 색 3곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.neutral.secondary",
+            "dark:surface.disable.primary",
+            "dark:line.neutral.tertiaryOpaque"
+          ],
+          "usedBy": []
+        },
+        "23": {
+          "light": "#333438",
+          "dark": "#333438",
+          "usage": "원본 팔레트. semantic 색 1곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:line.neutral.secondaryOpaque"
+          ],
+          "usedBy": []
+        },
+        "25": {
+          "light": "#37383C",
+          "dark": "#37383C",
+          "usage": "원본 팔레트. semantic 색 4곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.neutral.tertiary",
+            "light:foreground.neutral.quaternary",
+            "light:foreground.disable.primary",
+            "dark:line.neutral.primaryOpaque"
+          ],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#46474C",
+          "dark": "#46474C",
+          "usage": "원본 팔레트. core에서 직접 사용: icon-button, page-counter, play-badge",
+          "referencedBy": [],
+          "usedBy": [
+            "icon-button",
+            "page-counter",
+            "play-badge"
+          ]
+        },
+        "40": {
+          "light": "#5A5C63",
+          "dark": "#5A5C63",
+          "usage": "원본 팔레트. semantic 색 1곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.inactive.primary"
+          ],
+          "usedBy": [
+            "play-badge"
+          ]
+        },
+        "50": {
+          "light": "#70737C",
+          "dark": "#70737C",
+          "usage": "원본 팔레트. semantic 색 12곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:surface.neutral.secondary",
+            "dark:surface.neutral.secondary",
+            "light:surface.neutral.tertiary",
+            "dark:surface.neutral.tertiary",
+            "light:surface.neutral.strong",
+            "dark:surface.neutral.strong",
+            "light:line.neutral.primary",
+            "dark:line.neutral.primary",
+            "light:line.neutral.secondary",
+            "dark:line.neutral.secondary",
+            "light:line.neutral.tertiary",
+            "dark:line.neutral.tertiary"
+          ],
+          "usedBy": [
+            "icon-button"
+          ]
+        },
+        "60": {
+          "light": "#878A93",
+          "dark": "#878A93",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "70": {
+          "light": "#989BA2",
+          "dark": "#989BA2",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.disable.primary",
+            "light:foreground.inactive.primary"
+          ],
+          "usedBy": []
+        },
+        "80": {
+          "light": "#AEB0B6",
+          "dark": "#AEB0B6",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.neutral.tertiary",
+            "dark:foreground.neutral.quaternary"
+          ],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#C2C4C8",
+          "dark": "#C2C4C8",
+          "usage": "원본 팔레트. semantic 색 1곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.neutral.secondary"
+          ],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#DBDCDF",
+          "dark": "#DBDCDF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "96": {
+          "light": "#E1E2E4",
+          "dark": "#E1E2E4",
+          "usage": "원본 팔레트. semantic 색 1곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:line.neutral.primaryOpaque"
+          ],
+          "usedBy": []
+        },
+        "97": {
+          "light": "#EAEBEC",
+          "dark": "#EAEBEC",
+          "usage": "원본 팔레트. semantic 색 1곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:line.neutral.secondaryOpaque"
+          ],
+          "usedBy": []
+        },
+        "98": {
+          "light": "#F4F4F5",
+          "dark": "#F4F4F5",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:surface.disable.primary",
+            "light:line.neutral.tertiaryOpaque"
+          ],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#F7F7F8",
+          "dark": "#F7F7F8",
+          "usage": "원본 팔레트. semantic 색 4곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.neutral.primary",
+            "light:foreground.neutral.inverse",
+            "light:background.neutral.secondary",
+            "light:surface.elevated.secondary"
+          ],
+          "usedBy": []
+        }
+      },
+      "cyan": {
+        "10": {
+          "light": "#00252B",
+          "dark": "#00252B",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#004854",
+          "dark": "#004854",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#006F82",
+          "dark": "#006F82",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "40": {
+          "light": "#0098B2",
+          "dark": "#0098B2",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.accent.cyan",
+            "light:line.accent.cyan"
+          ],
+          "usedBy": []
+        },
+        "50": {
+          "light": "#00BDDE",
+          "dark": "#00BDDE",
+          "usage": "원본 팔레트. semantic 색 4곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.accent.cyan",
+            "light:surface.accent.cyan",
+            "light:surface.accent.cyanOpaque",
+            "dark:line.accent.cyan"
+          ],
+          "usedBy": []
+        },
+        "60": {
+          "light": "#28D0ED",
+          "dark": "#28D0ED",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:surface.accent.cyan",
+            "dark:surface.accent.cyanOpaque"
+          ],
+          "usedBy": []
+        },
+        "70": {
+          "light": "#57DFF7",
+          "dark": "#57DFF7",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "80": {
+          "light": "#8AEDFF",
+          "dark": "#8AEDFF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#B5F4FF",
+          "dark": "#B5F4FF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#DEFAFF",
+          "dark": "#DEFAFF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#F7FEFF",
+          "dark": "#F7FEFF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        }
+      },
+      "green": {
+        "10": {
+          "light": "#00240C",
+          "dark": "#00240C",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#004517",
+          "dark": "#004517",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#006E25",
+          "dark": "#006E25",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "40": {
+          "light": "#009632",
+          "dark": "#009632",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "50": {
+          "light": "#00BF40",
+          "dark": "#00BF40",
+          "usage": "원본 팔레트. semantic 색 3곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.positive.primary",
+            "light:surface.positive.primary",
+            "light:line.positive.primary"
+          ],
+          "usedBy": []
+        },
+        "60": {
+          "light": "#1ED45A",
+          "dark": "#1ED45A",
+          "usage": "원본 팔레트. semantic 색 3곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.positive.primary",
+            "dark:surface.positive.primary",
+            "dark:line.positive.primary"
+          ],
+          "usedBy": [
+            "toast"
+          ]
+        },
+        "70": {
+          "light": "#49E57D",
+          "dark": "#49E57D",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "80": {
+          "light": "#7DF5A5",
+          "dark": "#7DF5A5",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#ACFCC7",
+          "dark": "#ACFCC7",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#D9FFE6",
+          "dark": "#D9FFE6",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#F2FFF6",
+          "dark": "#F2FFF6",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        }
+      },
+      "lightBlue": {
+        "10": {
+          "light": "#002130",
+          "dark": "#002130",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#004261",
+          "dark": "#004261",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#006796",
+          "dark": "#006796",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "40": {
+          "light": "#008DCF",
+          "dark": "#008DCF",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.accent.lightBlue",
+            "light:line.accent.lightBlue"
+          ],
+          "usedBy": []
+        },
+        "50": {
+          "light": "#00AEFF",
+          "dark": "#00AEFF",
+          "usage": "원본 팔레트. semantic 색 4곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.accent.lightBlue",
+            "light:surface.accent.lightBlue",
+            "light:surface.accent.lightBlueOpaque",
+            "dark:line.accent.lightBlue"
+          ],
+          "usedBy": []
+        },
+        "60": {
+          "light": "#3DC2FF",
+          "dark": "#3DC2FF",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:surface.accent.lightBlue",
+            "dark:surface.accent.lightBlueOpaque"
+          ],
+          "usedBy": []
+        },
+        "70": {
+          "light": "#70D2FF",
+          "dark": "#70D2FF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "80": {
+          "light": "#A1E1FF",
+          "dark": "#A1E1FF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#C4ECFE",
+          "dark": "#C4ECFE",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#E5F6FE",
+          "dark": "#E5F6FE",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#F7FDFF",
+          "dark": "#F7FDFF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        }
+      },
+      "lime": {
+        "10": {
+          "light": "#112900",
+          "dark": "#112900",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#225200",
+          "dark": "#225200",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#347D00",
+          "dark": "#347D00",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "37": {
+          "light": "#429E00",
+          "dark": "#429E00",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.accent.lime",
+            "light:line.accent.lime"
+          ],
+          "usedBy": []
+        },
+        "40": {
+          "light": "#48AD00",
+          "dark": "#48AD00",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "50": {
+          "light": "#58CF04",
+          "dark": "#58CF04",
+          "usage": "원본 팔레트. semantic 색 4곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.accent.lime",
+            "light:surface.accent.lime",
+            "light:surface.accent.limeOpaque",
+            "dark:line.accent.lime"
+          ],
+          "usedBy": []
+        },
+        "60": {
+          "light": "#6BE016",
+          "dark": "#6BE016",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:surface.accent.lime",
+            "dark:surface.accent.limeOpaque"
+          ],
+          "usedBy": []
+        },
+        "70": {
+          "light": "#88F03E",
+          "dark": "#88F03E",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "80": {
+          "light": "#AEF779",
+          "dark": "#AEF779",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#CCFCA9",
+          "dark": "#CCFCA9",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#E6FFD4",
+          "dark": "#E6FFD4",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#F8FFF2",
+          "dark": "#F8FFF2",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        }
+      },
+      "neutral": {
+        "5": {
+          "light": "#0F0F0F",
+          "dark": "#0F0F0F",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "10": {
+          "light": "#171717",
+          "dark": "#171717",
+          "usage": "원본 팔레트. elevation 그림자 색의 바탕색",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "15": {
+          "light": "#1C1C1C",
+          "dark": "#1C1C1C",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#2A2A2A",
+          "dark": "#2A2A2A",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "22": {
+          "light": "#303030",
+          "dark": "#303030",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#474747",
+          "dark": "#474747",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "40": {
+          "light": "#5C5C5C",
+          "dark": "#5C5C5C",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "50": {
+          "light": "#737373",
+          "dark": "#737373",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "60": {
+          "light": "#8A8A8A",
+          "dark": "#8A8A8A",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "70": {
+          "light": "#9B9B9B",
+          "dark": "#9B9B9B",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "80": {
+          "light": "#B0B0B0",
+          "dark": "#B0B0B0",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#C4C4C4",
+          "dark": "#C4C4C4",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#DCDCDC",
+          "dark": "#DCDCDC",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#F7F7F7",
+          "dark": "#F7F7F7",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        }
+      },
+      "orange": {
+        "10": {
+          "light": "#361E00",
+          "dark": "#361E00",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#663A00",
+          "dark": "#663A00",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#9C5800",
+          "dark": "#9C5800",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "39": {
+          "light": "#D17600",
+          "dark": "#D17600",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "40": {
+          "light": "#D47800",
+          "dark": "#D47800",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "50": {
+          "light": "#FF9200",
+          "dark": "#FF9200",
+          "usage": "원본 팔레트. semantic 색 3곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.cautionary.primary",
+            "light:surface.cautionary.primary",
+            "light:line.cautionary.primary"
+          ],
+          "usedBy": []
+        },
+        "60": {
+          "light": "#FFA938",
+          "dark": "#FFA938",
+          "usage": "원본 팔레트. semantic 색 3곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.cautionary.primary",
+            "dark:surface.cautionary.primary",
+            "dark:line.cautionary.primary"
+          ],
+          "usedBy": [
+            "toast"
+          ]
+        },
+        "70": {
+          "light": "#FFC06E",
+          "dark": "#FFC06E",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "80": {
+          "light": "#FFD49C",
+          "dark": "#FFD49C",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#FEE6C6",
+          "dark": "#FEE6C6",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#FEF4E6",
+          "dark": "#FEF4E6",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#FFFCF7",
+          "dark": "#FFFCF7",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        }
+      },
+      "pink": {
+        "10": {
+          "light": "#3D0133",
+          "dark": "#3D0133",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#730560",
+          "dark": "#730560",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#A81690",
+          "dark": "#A81690",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "40": {
+          "light": "#D331B8",
+          "dark": "#D331B8",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "46": {
+          "light": "#E846CD",
+          "dark": "#E846CD",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.accent.pink",
+            "light:line.accent.pink"
+          ],
+          "usedBy": []
+        },
+        "50": {
+          "light": "#F553DA",
+          "dark": "#F553DA",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:surface.accent.pink",
+            "light:surface.accent.pinkOpaque"
+          ],
+          "usedBy": []
+        },
+        "60": {
+          "light": "#FA73E3",
+          "dark": "#FA73E3",
+          "usage": "원본 팔레트. semantic 색 4곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.accent.pink",
+            "dark:surface.accent.pink",
+            "dark:surface.accent.pinkOpaque",
+            "dark:line.accent.pink"
+          ],
+          "usedBy": [
+            "loading"
+          ]
+        },
+        "70": {
+          "light": "#FF94ED",
+          "dark": "#FF94ED",
+          "usage": "원본 팔레트. core에서 직접 사용: loading",
+          "referencedBy": [],
+          "usedBy": [
+            "loading"
+          ]
+        },
+        "80": {
+          "light": "#FFB8F3",
+          "dark": "#FFB8F3",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#FED3F7",
+          "dark": "#FED3F7",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#FEECFB",
+          "dark": "#FEECFB",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#FFFAFE",
+          "dark": "#FFFAFE",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        }
+      },
+      "purple": {
+        "10": {
+          "light": "#290247",
+          "dark": "#290247",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#580A7D",
+          "dark": "#580A7D",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#861CB8",
+          "dark": "#861CB8",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "40": {
+          "light": "#AD36E3",
+          "dark": "#AD36E3",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.accent.purple",
+            "light:line.accent.purple"
+          ],
+          "usedBy": []
+        },
+        "50": {
+          "light": "#CB59FF",
+          "dark": "#CB59FF",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:surface.accent.purple",
+            "light:surface.accent.purpleOpaque"
+          ],
+          "usedBy": []
+        },
+        "60": {
+          "light": "#D478FF",
+          "dark": "#D478FF",
+          "usage": "원본 팔레트. semantic 색 4곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.accent.purple",
+            "dark:surface.accent.purple",
+            "dark:surface.accent.purpleOpaque",
+            "dark:line.accent.purple"
+          ],
+          "usedBy": []
+        },
+        "70": {
+          "light": "#DE96FF",
+          "dark": "#DE96FF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "80": {
+          "light": "#E9BAFF",
+          "dark": "#E9BAFF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#F2D6FF",
+          "dark": "#F2D6FF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#F9EDFF",
+          "dark": "#F9EDFF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#FEFBFF",
+          "dark": "#FEFBFF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        }
+      },
+      "red": {
+        "10": {
+          "light": "#3B0101",
+          "dark": "#3B0101",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#730303",
+          "dark": "#730303",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#B00C0C",
+          "dark": "#B00C0C",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "40": {
+          "light": "#E52222",
+          "dark": "#E52222",
+          "usage": "원본 팔레트. semantic 색 1곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.negative.strong"
+          ],
+          "usedBy": []
+        },
+        "50": {
+          "light": "#FF4242",
+          "dark": "#FF4242",
+          "usage": "원본 팔레트. semantic 색 6곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.negative.primary",
+            "light:surface.negative.primary",
+            "light:surface.negative.strong",
+            "light:line.negative.primary",
+            "light:line.negative.strong",
+            "light:line.negative.focus"
+          ],
+          "usedBy": []
+        },
+        "60": {
+          "light": "#FF6363",
+          "dark": "#FF6363",
+          "usage": "원본 팔레트. semantic 색 7곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.negative.primary",
+            "dark:foreground.negative.strong",
+            "dark:surface.negative.primary",
+            "dark:surface.negative.strong",
+            "dark:line.negative.primary",
+            "dark:line.negative.strong",
+            "dark:line.negative.focus"
+          ],
+          "usedBy": [
+            "toast"
+          ]
+        },
+        "70": {
+          "light": "#FF8C8C",
+          "dark": "#FF8C8C",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "80": {
+          "light": "#FFB5B5",
+          "dark": "#FFB5B5",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#FED5D5",
+          "dark": "#FED5D5",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#FEECEC",
+          "dark": "#FEECEC",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#FFFAFA",
+          "dark": "#FFFAFA",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        }
+      },
+      "violet": {
+        "10": {
+          "light": "#11024D",
+          "dark": "#11024D",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#23098F",
+          "dark": "#23098F",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#3A16C9",
+          "dark": "#3A16C9",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "40": {
+          "light": "#4F29E5",
+          "dark": "#4F29E5",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "45": {
+          "light": "#5B37ED",
+          "dark": "#5B37ED",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:foreground.accent.violet",
+            "light:line.accent.violet"
+          ],
+          "usedBy": []
+        },
+        "50": {
+          "light": "#6541F2",
+          "dark": "#6541F2",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "light:surface.accent.violet",
+            "light:surface.accent.violetOpaque"
+          ],
+          "usedBy": []
+        },
+        "60": {
+          "light": "#7D5EF7",
+          "dark": "#7D5EF7",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:surface.accent.violet",
+            "dark:surface.accent.violetOpaque"
+          ],
+          "usedBy": []
+        },
+        "70": {
+          "light": "#9E86FC",
+          "dark": "#9E86FC",
+          "usage": "원본 팔레트. semantic 색 2곳(라이트·다크 합산)의 바탕색. 화면에는 semantic 토큰을 통해 사용",
+          "referencedBy": [
+            "dark:foreground.accent.violet",
+            "dark:line.accent.violet"
+          ],
+          "usedBy": []
+        },
+        "80": {
+          "light": "#C0B0FF",
+          "dark": "#C0B0FF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#DBD3FE",
+          "dark": "#DBD3FE",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#F0ECFE",
+          "dark": "#F0ECFE",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#FBFAFF",
+          "dark": "#FBFAFF",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        }
+      },
+      "redOrange": {
+        "10": {
+          "light": "#290F00",
+          "dark": "#290F00",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "20": {
+          "light": "#592100",
+          "dark": "#592100",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "30": {
+          "light": "#913500",
+          "dark": "#913500",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "40": {
+          "light": "#C94A00",
+          "dark": "#C94A00",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "48": {
+          "light": "#F55A00",
+          "dark": "#F55A00",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "50": {
+          "light": "#FF5E00",
+          "dark": "#FF5E00",
+          "usage": "원본 팔레트. core에서 직접 사용: loading",
+          "referencedBy": [],
+          "usedBy": [
+            "loading"
+          ]
+        },
+        "60": {
+          "light": "#FF7B2E",
+          "dark": "#FF7B2E",
+          "usage": "원본 팔레트. core에서 직접 사용: loading",
+          "referencedBy": [],
+          "usedBy": [
+            "loading"
+          ]
+        },
+        "70": {
+          "light": "#FF9B61",
+          "dark": "#FF9B61",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "80": {
+          "light": "#FFBD96",
+          "dark": "#FFBD96",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "90": {
+          "light": "#FED9C4",
+          "dark": "#FED9C4",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "95": {
+          "light": "#FEEEE5",
+          "dark": "#FEEEE5",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        },
+        "99": {
+          "light": "#FFFAF7",
+          "dark": "#FFFAF7",
+          "usage": "원본 팔레트. semantic 색 정의와 core 코드에서 직접 참조를 찾지 못함",
+          "referencedBy": [],
+          "usedBy": []
+        }
+      }
+    }
+  },
+  "typography": {
+    "display1": {
+      "themeKey": "display1",
+      "fontSize": "3.5rem",
+      "lineHeight": "4.5rem",
+      "letterSpacing": "-0.0319em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "usage": "display 계층 1번 글자 스타일"
+    },
+    "display2": {
+      "themeKey": "display2",
+      "fontSize": "2.5rem",
+      "lineHeight": "3.25rem",
+      "letterSpacing": "-0.0282em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "usage": "display 계층 2번 글자 스타일"
+    },
+    "display3": {
+      "themeKey": "display3",
+      "fontSize": "2.25rem",
+      "lineHeight": "3rem",
+      "letterSpacing": "-0.027em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "usage": "display 계층 3번 글자 스타일"
+    },
+    "title1": {
+      "themeKey": "title1",
+      "fontSize": "2rem",
+      "lineHeight": "2.75rem",
+      "letterSpacing": "-0.0253em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "usage": "title(제목) 계층 1번 글자 스타일"
+    },
+    "title2": {
+      "themeKey": "title2",
+      "fontSize": "1.75rem",
+      "lineHeight": "2.375rem",
+      "letterSpacing": "-0.0236em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "usage": "title(제목) 계층 2번 글자 스타일"
+    },
+    "title3": {
+      "themeKey": "title3",
+      "fontSize": "1.5rem",
+      "lineHeight": "2rem",
+      "letterSpacing": "-0.023em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "usage": "title(제목) 계층 3번 글자 스타일"
+    },
+    "heading1": {
+      "themeKey": "heading1",
+      "fontSize": "1.375rem",
+      "lineHeight": "1.875rem",
+      "letterSpacing": "-0.0194em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "heading 계층 1번 글자 스타일"
+    },
+    "heading2": {
+      "themeKey": "heading2",
+      "fontSize": "1.25rem",
+      "lineHeight": "1.75rem",
+      "letterSpacing": "-0.012em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "heading 계층 2번 글자 스타일"
+    },
+    "headline1": {
+      "themeKey": "headline1",
+      "fontSize": "1.125rem",
+      "lineHeight": "1.625rem",
+      "letterSpacing": "-0.002em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "headline 계층 1번 글자 스타일"
+    },
+    "headline2": {
+      "themeKey": "headline2",
+      "fontSize": "1.0625rem",
+      "lineHeight": "1.5rem",
+      "letterSpacing": "0em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "headline 계층 2번 글자 스타일"
+    },
+    "body1": {
+      "themeKey": "body1",
+      "fontSize": "1rem",
+      "lineHeight": "1.5rem",
+      "letterSpacing": "0.0057em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "body(본문) 계층 1번 글자 스타일"
+    },
+    "body1-reading": {
+      "themeKey": "body1Reading",
+      "fontSize": "1rem",
+      "lineHeight": "1.625rem",
+      "letterSpacing": "0.0057em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "body(본문) 계층 1번 글자 스타일, Reading 변형(글자 크기는 같고 줄 높이가 더 큼)"
+    },
+    "body2": {
+      "themeKey": "body2",
+      "fontSize": "0.9375rem",
+      "lineHeight": "1.375rem",
+      "letterSpacing": "0.0096em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "body(본문) 계층 2번 글자 스타일"
+    },
+    "body2-reading": {
+      "themeKey": "body2Reading",
+      "fontSize": "0.9375rem",
+      "lineHeight": "1.5rem",
+      "letterSpacing": "0.0096em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "body(본문) 계층 2번 글자 스타일, Reading 변형(글자 크기는 같고 줄 높이가 더 큼)"
+    },
+    "label1": {
+      "themeKey": "label1",
+      "fontSize": "0.875rem",
+      "lineHeight": "1.25rem",
+      "letterSpacing": "0.0145em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "label 계층 1번 글자 스타일"
+    },
+    "label1-reading": {
+      "themeKey": "label1Reading",
+      "fontSize": "0.875rem",
+      "lineHeight": "1.375rem",
+      "letterSpacing": "0.0145em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "label 계층 1번 글자 스타일, Reading 변형(글자 크기는 같고 줄 높이가 더 큼)"
+    },
+    "label2": {
+      "themeKey": "label2",
+      "fontSize": "0.8125rem",
+      "lineHeight": "1.125rem",
+      "letterSpacing": "0.0194em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "label 계층 2번 글자 스타일"
+    },
+    "caption1": {
+      "themeKey": "caption1",
+      "fontSize": "0.75rem",
+      "lineHeight": "1rem",
+      "letterSpacing": "0.0252em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "caption 계층 1번 글자 스타일"
+    },
+    "caption2": {
+      "themeKey": "caption2",
+      "fontSize": "0.6875rem",
+      "lineHeight": "0.875rem",
+      "letterSpacing": "0.0311em",
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "usage": "caption 계층 2번 글자 스타일"
+    }
+  },
+  "font": {
+    "family": {
+      "value": "Pretendard",
+      "stack": [
+        "Pretendard Variable",
+        "Pretendard JP Variable",
+        "Pretendard",
+        "Pretendard JP",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "system-ui",
+        "Roboto",
+        "Helvetica Neue",
+        "Segoe UI",
+        "Apple SD Gothic Neo",
+        "Noto Sans KR",
+        "Malgun Gothic",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Segoe UI Symbol",
+        "sans-serif"
+      ],
+      "stackJa": [
+        "Pretendard JP Variable",
+        "Pretendard Variable",
+        "Pretendard JP",
+        "Pretendard",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "system-ui",
+        "Roboto",
+        "Helvetica Neue",
+        "Segoe UI",
+        "Hiragino Sans",
+        "Apple SD Gothic Neo",
+        "Meiryo",
+        "Noto Sans JP",
+        "Noto Sans KR",
+        "Malgun Gothic",
+        "Osaka",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Segoe UI Symbol",
+        "sans-serif"
+      ],
+      "usage": "모든 글자 스타일에 쓰는 글꼴. Pretendard를 먼저 쓰고, 없으면 시스템 글꼴로 대체",
+      "source": "montage-web main/packages/core/scripts/reset.mjs (body, textarea, input / html:lang(ja))"
+    }
+  },
+  "radius": {
+    "px-0": {
+      "value": "0px",
+      "usage": "모서리 둥글기 0px. 사용 컴포넌트: icon-button, modal, page-counter, thumbnail",
+      "themeRadiusKey": "0",
+      "occurrences": [
+        {
+          "at": "icon-button/style.ts:348",
+          "how": "border-radius: 0"
+        },
+        {
+          "at": "icon-button/style.ts:354",
+          "how": "border-radius: 0"
+        },
+        {
+          "at": "modal/style.ts:371",
+          "how": "border-radius: 0px"
+        },
+        {
+          "at": "modal/style.ts:453",
+          "how": "border-radius: 32px 32px 0px 0px"
+        },
+        {
+          "at": "page-counter/style.ts:55",
+          "how": "border-radius: 0"
+        },
+        {
+          "at": "thumbnail/style.ts:102",
+          "how": "border-radius: 0px"
+        }
+      ]
+    },
+    "px-3": {
+      "value": "3px",
+      "usage": "모서리 둥글기 3px. 사용 컴포넌트: skeleton",
+      "themeRadiusKey": null,
+      "occurrences": [
+        {
+          "at": "skeleton/style.ts:128",
+          "how": "border-radius: 3px"
+        }
+      ]
+    },
+    "px-5": {
+      "value": "5px",
+      "usage": "모서리 둥글기 5px. 사용 컴포넌트: checkbox",
+      "themeRadiusKey": null,
+      "occurrences": [
+        {
+          "at": "checkbox/style.ts:37",
+          "how": "border-radius: 5px"
+        }
+      ]
+    },
+    "px-6": {
+      "value": "6px",
+      "usage": "모서리 둥글기 6px. 사용 컴포넌트: tooltip",
+      "themeRadiusKey": null,
+      "occurrences": [
+        {
+          "at": "tooltip/style.ts:61",
+          "how": "border-radius: 6px"
+        }
+      ]
+    },
+    "px-8": {
+      "value": "8px",
+      "usage": "모서리 둥글기 8px. 사용 컴포넌트: avatar, button, chip, content-badge, date-range-calendar, filter-button, segmented-control, text-button, text-field, time-view, tooltip",
+      "themeRadiusKey": "8",
+      "occurrences": [
+        {
+          "at": "avatar/style.ts:204",
+          "how": "theme.radius.8"
+        },
+        {
+          "at": "button/style.ts:177",
+          "how": "theme.radius.8"
+        },
+        {
+          "at": "chip/style.ts:57",
+          "how": "theme.radius.8"
+        },
+        {
+          "at": "content-badge/style.ts:60",
+          "how": "border-radius: 8px"
+        },
+        {
+          "at": "content-badge/style.ts:71",
+          "how": "border-radius: 8px"
+        },
+        {
+          "at": "date-range-calendar/style.ts:123",
+          "how": "border-radius: 8px"
+        },
+        {
+          "at": "filter-button/style.ts:55",
+          "how": "theme.radius.8"
+        },
+        {
+          "at": "segmented-control/style.ts:52",
+          "how": "theme.radius.8"
+        },
+        {
+          "at": "segmented-control/style.ts:62",
+          "how": "theme.radius.8"
+        },
+        {
+          "at": "segmented-control/style.ts:171",
+          "how": "theme.radius.8"
+        },
+        {
+          "at": "segmented-control/style.ts:180",
+          "how": "theme.radius.8"
+        },
+        {
+          "at": "segmented-control/style.ts:204",
+          "how": "theme.radius.8"
+        },
+        {
+          "at": "segmented-control/style.ts:215",
+          "how": "theme.radius.8"
+        },
+        {
+          "at": "text-button/style.ts:149",
+          "how": "theme.radius.8"
+        },
+        {
+          "at": "text-field/style.ts:254",
+          "how": "theme.radius.8"
+        },
+        {
+          "at": "time-view/style.ts:58",
+          "how": "border-top-left-radius: 8px"
+        },
+        {
+          "at": "time-view/style.ts:59",
+          "how": "border-bottom-left-radius: 8px"
+        },
+        {
+          "at": "time-view/style.ts:63",
+          "how": "border-top-right-radius: 8px"
+        },
+        {
+          "at": "time-view/style.ts:64",
+          "how": "border-bottom-right-radius: 8px"
+        },
+        {
+          "at": "time-view/style.ts:68",
+          "how": "border-radius: 8px"
+        },
+        {
+          "at": "tooltip/style.ts:96",
+          "how": "border-radius: 8px"
+        }
+      ]
+    },
+    "px-10": {
+      "value": "10px",
+      "usage": "모서리 둥글기 10px. 사용 컴포넌트: avatar, button, chip, content-badge, filter-button, pagination, scroll-area, section-header, segmented-control, text-button, text-field",
+      "themeRadiusKey": "10",
+      "occurrences": [
+        {
+          "at": "avatar/style.ts:196",
+          "how": "theme.radius.10"
+        },
+        {
+          "at": "button/style.ts:145",
+          "how": "theme.radius.10"
+        },
+        {
+          "at": "chip/style.ts:72",
+          "how": "theme.radius.10"
+        },
+        {
+          "at": "chip/style.ts:87",
+          "how": "theme.radius.10"
+        },
+        {
+          "at": "content-badge/style.ts:49",
+          "how": "border-radius: 10px"
+        },
+        {
+          "at": "filter-button/style.ts:78",
+          "how": "theme.radius.10"
+        },
+        {
+          "at": "filter-button/style.ts:100",
+          "how": "theme.radius.10"
+        },
+        {
+          "at": "pagination/style.ts:58",
+          "how": "border-radius: 10px"
+        },
+        {
+          "at": "scroll-area/style.ts:115",
+          "how": "border-radius: 10px"
+        },
+        {
+          "at": "section-header/style.ts:135",
+          "how": "border-radius: 10px"
+        },
+        {
+          "at": "segmented-control/style.ts:42",
+          "how": "theme.radius.10"
+        },
+        {
+          "at": "segmented-control/style.ts:57",
+          "how": "theme.radius.10"
+        },
+        {
+          "at": "segmented-control/style.ts:162",
+          "how": "theme.radius.10"
+        },
+        {
+          "at": "segmented-control/style.ts:193",
+          "how": "theme.radius.10"
+        },
+        {
+          "at": "text-button/style.ts:124",
+          "how": "theme.radius.10"
+        },
+        {
+          "at": "text-field/style.ts:237",
+          "how": "theme.radius.10"
+        }
+      ]
+    },
+    "px-12": {
+      "value": "12px",
+      "usage": "모서리 둥글기 12px. 사용 컴포넌트: alert, avatar, button, card, chip, date-picker, date-range-picker, filter-button, list, popover, search-field, section-message, segmented-control, select, snackbar, table, text-area, text-field, thumbnail, time-picker, toast",
+      "themeRadiusKey": "12",
+      "occurrences": [
+        {
+          "at": "alert/style.ts:38",
+          "how": "border-radius: 12px"
+        },
+        {
+          "at": "avatar/style.ts:188",
+          "how": "theme.radius.12"
+        },
+        {
+          "at": "button/style.ts:113",
+          "how": "theme.radius.12"
+        },
+        {
+          "at": "card/style.ts:234",
+          "how": "border-radius: 12px"
+        },
+        {
+          "at": "chip/style.ts:103",
+          "how": "theme.radius.12"
+        },
+        {
+          "at": "date-picker/style.ts:8",
+          "how": "border-radius: 12px"
+        },
+        {
+          "at": "date-range-picker/style.ts:8",
+          "how": "border-radius: 12px"
+        },
+        {
+          "at": "filter-button/style.ts:122",
+          "how": "theme.radius.12"
+        },
+        {
+          "at": "list/style.ts:345",
+          "how": "theme.radius.12"
+        },
+        {
+          "at": "popover/style.ts:35",
+          "how": "border-radius: 12px"
+        },
+        {
+          "at": "search-field/style.ts:161",
+          "how": "theme.radius.12"
+        },
+        {
+          "at": "section-message/style.ts:10",
+          "how": "border-radius: 12px"
+        },
+        {
+          "at": "segmented-control/style.ts:47",
+          "how": "theme.radius.12"
+        },
+        {
+          "at": "select/style.ts:176",
+          "how": "theme.radius.12"
+        },
+        {
+          "at": "snackbar/style.ts:45",
+          "how": "border-radius: 12px"
+        },
+        {
+          "at": "table/style.ts:16",
+          "how": "border-radius: 12px"
+        },
+        {
+          "at": "text-area/style.ts:127",
+          "how": "theme.radius.12"
+        },
+        {
+          "at": "text-field/style.ts:242",
+          "how": "theme.radius.12"
+        },
+        {
+          "at": "thumbnail/style.ts:96",
+          "how": "border-radius: 12px"
+        },
+        {
+          "at": "time-picker/style.ts:8",
+          "how": "border-radius: 12px"
+        },
+        {
+          "at": "toast/style.ts:40",
+          "how": "border-radius: 12px"
+        }
+      ]
+    },
+    "px-14": {
+      "value": "14px",
+      "usage": "모서리 둥글기 14px. 사용 컴포넌트: avatar, button, search-field, segmented-control, select, text-area, text-field",
+      "themeRadiusKey": "14",
+      "occurrences": [
+        {
+          "at": "avatar/style.ts:180",
+          "how": "theme.radius.14"
+        },
+        {
+          "at": "button/style.ts:81",
+          "how": "theme.radius.14"
+        },
+        {
+          "at": "search-field/style.ts:143",
+          "how": "theme.radius.14"
+        },
+        {
+          "at": "segmented-control/style.ts:37",
+          "how": "theme.radius.14"
+        },
+        {
+          "at": "select/style.ts:143",
+          "how": "theme.radius.14"
+        },
+        {
+          "at": "text-area/style.ts:108",
+          "how": "theme.radius.14"
+        },
+        {
+          "at": "text-field/style.ts:225",
+          "how": "theme.radius.14"
+        }
+      ]
+    },
+    "px-16": {
+      "value": "16px",
+      "usage": "모서리 둥글기 16px. 사용 컴포넌트: autocomplete, avatar, list, menu, popover",
+      "themeRadiusKey": "16",
+      "occurrences": [
+        {
+          "at": "autocomplete/style.ts:8",
+          "how": "border-radius: 16px"
+        },
+        {
+          "at": "avatar/style.ts:172",
+          "how": "theme.radius.16"
+        },
+        {
+          "at": "list/style.ts:231",
+          "how": "theme.radius.16"
+        },
+        {
+          "at": "menu/style.ts:14",
+          "how": "border-radius: 16px"
+        },
+        {
+          "at": "popover/style.ts:15",
+          "how": "border-radius: 16px"
+        }
+      ]
+    },
+    "px-24": {
+      "value": "24px",
+      "usage": "모서리 둥글기 24px. 사용 컴포넌트: modal",
+      "themeRadiusKey": "24",
+      "occurrences": [
+        {
+          "at": "modal/style.ts:268",
+          "how": "--modal-popup-border-radius: 24px"
+        },
+        {
+          "at": "modal/style.ts:298",
+          "how": "--modal-popup-border-radius: 24px"
+        },
+        {
+          "at": "modal/style.ts:328",
+          "how": "--modal-popup-border-radius: 24px"
+        },
+        {
+          "at": "modal/style.ts:402",
+          "how": "border-radius: var(--modal-popup-border-radius, 24px)"
+        }
+      ]
+    },
+    "px-32": {
+      "value": "32px",
+      "usage": "모서리 둥글기 32px. 사용 컴포넌트: modal",
+      "themeRadiusKey": "32",
+      "occurrences": [
+        {
+          "at": "modal/style.ts:453",
+          "how": "border-radius: 32px 32px 0px 0px"
+        }
+      ]
+    },
+    "px-75": {
+      "value": "75px",
+      "usage": "모서리 둥글기 75px. 사용 컴포넌트: switch",
+      "themeRadiusKey": null,
+      "occurrences": [
+        {
+          "at": "switch/style.ts:122",
+          "how": "border-radius: 75px"
+        }
+      ]
+    },
+    "px-100": {
+      "value": "100px",
+      "usage": "모서리 둥글기 100px. 사용 컴포넌트: switch",
+      "themeRadiusKey": null,
+      "occurrences": [
+        {
+          "at": "switch/style.ts:113",
+          "how": "border-radius: 100px"
+        }
+      ]
+    },
+    "px-999": {
+      "value": "999px",
+      "usage": "모서리 둥글기 999px. 사용 컴포넌트: progress-step-indicator, section-message, toast",
+      "themeRadiusKey": null,
+      "occurrences": [
+        {
+          "at": "progress-step-indicator/style.ts:47",
+          "how": "border-top-left-radius: 999px"
+        },
+        {
+          "at": "progress-step-indicator/style.ts:48",
+          "how": "border-bottom-left-radius: 999px"
+        },
+        {
+          "at": "progress-step-indicator/style.ts:52",
+          "how": "border-top-right-radius: 999px"
+        },
+        {
+          "at": "progress-step-indicator/style.ts:53",
+          "how": "border-bottom-right-radius: 999px"
+        },
+        {
+          "at": "section-message/style.ts:75",
+          "how": "border-radius: 999px"
+        },
+        {
+          "at": "toast/style.ts:95",
+          "how": "border-radius: 999px"
+        }
+      ]
+    },
+    "px-1000": {
+      "value": "1000px",
+      "usage": "모서리 둥글기 1000px. 사용 컴포넌트: modal, page-counter, pagination-dots, play-badge, slider, switch",
+      "themeRadiusKey": null,
+      "occurrences": [
+        {
+          "at": "modal/style.ts:891",
+          "how": "border-radius: 1000px"
+        },
+        {
+          "at": "page-counter/style.ts:23",
+          "how": "border-radius: 1000px"
+        },
+        {
+          "at": "pagination-dots/style.ts:160",
+          "how": "border-radius: 1000px"
+        },
+        {
+          "at": "play-badge/style.ts:14",
+          "how": "border-radius: 1000px"
+        },
+        {
+          "at": "slider/style.ts:11",
+          "how": "border-radius: 1000px"
+        },
+        {
+          "at": "switch/style.ts:38",
+          "how": "border-radius: 1000px"
+        }
+      ]
+    },
+    "px-9999": {
+      "value": "9999px",
+      "usage": "모서리 둥글기 9999px. 사용 컴포넌트: avatar, check-mark, checkbox, icon-button, progress-tracker, push-badge, radio, round-checkbox, slider, stepper, toggle-icon",
+      "themeRadiusKey": "full",
+      "occurrences": [
+        {
+          "at": "avatar/style.ts:95",
+          "how": "theme.radius.full"
+        },
+        {
+          "at": "avatar/style.ts:98",
+          "how": "theme.radius.full"
+        },
+        {
+          "at": "avatar/style.ts:103",
+          "how": "theme.radius.full"
+        },
+        {
+          "at": "check-mark/style.ts:18",
+          "how": "border-radius: 9999px"
+        },
+        {
+          "at": "check-mark/style.ts:32",
+          "how": "border-radius: 9999px"
+        },
+        {
+          "at": "checkbox/style.ts:45",
+          "how": "border-radius: 9999px"
+        },
+        {
+          "at": "icon-button/style.ts:30",
+          "how": "theme.radius.full"
+        },
+        {
+          "at": "progress-tracker/style.ts:96",
+          "how": "border-radius: 9999px"
+        },
+        {
+          "at": "push-badge/style.ts:280",
+          "how": "theme.radius.full"
+        },
+        {
+          "at": "push-badge/style.ts:290",
+          "how": "theme.radius.full"
+        },
+        {
+          "at": "radio/style.ts:23",
+          "how": "border-radius: 9999px"
+        },
+        {
+          "at": "round-checkbox/style.ts:12",
+          "how": "border-radius: 9999px"
+        },
+        {
+          "at": "round-checkbox/style.ts:15",
+          "how": "border-radius: 9999px"
+        },
+        {
+          "at": "slider/style.ts:61",
+          "how": "border-radius: 9999px"
+        },
+        {
+          "at": "stepper/style.ts:29",
+          "how": "border-radius: 9999px"
+        },
+        {
+          "at": "toggle-icon/style.ts:16",
+          "how": "border-radius: 9999px"
+        }
+      ]
+    },
+    "px-10000": {
+      "value": "10000px",
+      "usage": "모서리 둥글기 10000px. 사용 컴포넌트: date-calendar",
+      "themeRadiusKey": null,
+      "occurrences": [
+        {
+          "at": "date-calendar/style.ts:68",
+          "how": "border-radius: 10000px"
+        }
+      ]
+    },
+    "percent-50": {
+      "value": "50%",
+      "usage": "모서리 둥글기 50%. 사용 컴포넌트: skeleton",
+      "themeRadiusKey": null,
+      "occurrences": [
+        {
+          "at": "skeleton/style.ts:154",
+          "how": "border-radius: 50%"
+        }
+      ]
+    }
+  },
+  "spacing": {
+    "0": {
+      "value": "0px",
+      "usage": "간격 spacing.0"
+    },
+    "2": {
+      "value": "2px",
+      "usage": "간격 spacing.2"
+    },
+    "4": {
+      "value": "4px",
+      "usage": "간격 spacing.4"
+    },
+    "6": {
+      "value": "6px",
+      "usage": "간격 spacing.6"
+    },
+    "8": {
+      "value": "8px",
+      "usage": "간격 spacing.8"
+    },
+    "10": {
+      "value": "10px",
+      "usage": "간격 spacing.10"
+    },
+    "12": {
+      "value": "12px",
+      "usage": "간격 spacing.12"
+    },
+    "14": {
+      "value": "14px",
+      "usage": "간격 spacing.14"
+    },
+    "16": {
+      "value": "16px",
+      "usage": "간격 spacing.16"
+    },
+    "20": {
+      "value": "20px",
+      "usage": "간격 spacing.20"
+    },
+    "24": {
+      "value": "24px",
+      "usage": "간격 spacing.24"
+    },
+    "32": {
+      "value": "32px",
+      "usage": "간격 spacing.32"
+    },
+    "40": {
+      "value": "40px",
+      "usage": "간격 spacing.40"
+    },
+    "48": {
+      "value": "48px",
+      "usage": "간격 spacing.48"
+    },
+    "56": {
+      "value": "56px",
+      "usage": "간격 spacing.56"
+    },
+    "64": {
+      "value": "64px",
+      "usage": "간격 spacing.64"
+    },
+    "72": {
+      "value": "72px",
+      "usage": "간격 spacing.72"
+    },
+    "80": {
+      "value": "80px",
+      "usage": "간격 spacing.80"
+    },
+    "0.5": {
+      "value": "0.5px",
+      "usage": "간격 spacing.0.5"
+    }
+  },
+  "shadow": {
+    "normal": {
+      "xsmall": {
+        "light": "0px 1px 2px -1px #1717171A",
+        "dark": "0px 1px 2px -1px #1717171A",
+        "usage": "elevation 표현용 box-shadow 그림자 (xsmall)"
+      },
+      "small": {
+        "light": "0px 2px 4px -2px #1717170F, 0px 4px 6px -1px #1717170F",
+        "dark": "0px 2px 4px -2px #1717170F, 0px 4px 6px -1px #1717170F",
+        "usage": "elevation 표현용 box-shadow 그림자 (small)"
+      },
+      "medium": {
+        "light": "0px 4px 6px -2px #17171712, 0px 10px 15px -3px #17171712",
+        "dark": "0px 4px 6px -2px #17171712, 0px 10px 15px -3px #17171712",
+        "usage": "elevation 표현용 box-shadow 그림자 (medium)"
+      },
+      "large": {
+        "light": "0px 6px 10px -4px #17171714, 0px 16px 24px -6px #17171714",
+        "dark": "0px 6px 10px -4px #17171714, 0px 16px 24px -6px #17171714",
+        "usage": "elevation 표현용 box-shadow 그림자 (large)"
+      },
+      "xlarge": {
+        "light": "0px 10px 15px -5px #1717171A, 0px 24px 38px -10px #1717171F",
+        "dark": "0px 10px 15px -5px #1717171A, 0px 24px 38px -10px #1717171F",
+        "usage": "elevation 표현용 box-shadow 그림자 (xlarge)"
+      }
+    },
+    "drop": {
+      "xsmall": {
+        "light": "drop-shadow(0px 1px 0.5px #1717170D)",
+        "dark": "drop-shadow(0px 1px 0.5px #1717170D)",
+        "usage": "elevation 표현용 drop-shadow 필터 그림자 (xsmall)"
+      },
+      "small": {
+        "light": "drop-shadow(0px 2px 1px #17171708) drop-shadow(0px 4px 2.5px #17171708)",
+        "dark": "drop-shadow(0px 2px 1px #17171708) drop-shadow(0px 4px 2.5px #17171708)",
+        "usage": "elevation 표현용 drop-shadow 필터 그림자 (small)"
+      },
+      "medium": {
+        "light": "drop-shadow(0px 4px 2px #17171709) drop-shadow(0px 10px 6px #17171709)",
+        "dark": "drop-shadow(0px 4px 2px #17171709) drop-shadow(0px 10px 6px #17171709)",
+        "usage": "elevation 표현용 drop-shadow 필터 그림자 (medium)"
+      },
+      "large": {
+        "light": "drop-shadow(0px 6px 3px #1717170A) drop-shadow(0px 16px 9px #17171708)",
+        "dark": "drop-shadow(0px 6px 3px #1717170A) drop-shadow(0px 16px 9px #17171708)",
+        "usage": "elevation 표현용 drop-shadow 필터 그림자 (large)"
+      },
+      "xlarge": {
+        "light": "drop-shadow(0px 10px 5px #1717170D) drop-shadow(0px 24px 14px #1717170F)",
+        "dark": "drop-shadow(0px 10px 5px #1717170D) drop-shadow(0px 24px 14px #1717170F)",
+        "usage": "elevation 표현용 drop-shadow 필터 그림자 (xlarge)"
+      }
+    },
+    "spread": {
+      "small": {
+        "light": "0px 0px 60px 0px #1717171A",
+        "dark": "0px 0px 60px 0px #1717171A",
+        "usage": "elevation 표현용 넓게 퍼지는 box-shadow 그림자 (small)"
+      },
+      "medium": {
+        "light": "0px 15px 75px 0px #17171729",
+        "dark": "0px 15px 75px 0px #17171729",
+        "usage": "elevation 표현용 넓게 퍼지는 box-shadow 그림자 (medium)"
+      }
+    }
+  },
+  "primitive": {
+    "0": {
+      "value": "0px",
+      "usage": "기본 치수 primitive.0"
+    },
+    "1": {
+      "value": "1px",
+      "usage": "기본 치수 primitive.1"
+    },
+    "2": {
+      "value": "2px",
+      "usage": "기본 치수 primitive.2"
+    },
+    "4": {
+      "value": "4px",
+      "usage": "기본 치수 primitive.4"
+    },
+    "6": {
+      "value": "6px",
+      "usage": "기본 치수 primitive.6"
+    },
+    "8": {
+      "value": "8px",
+      "usage": "기본 치수 primitive.8"
+    },
+    "10": {
+      "value": "10px",
+      "usage": "기본 치수 primitive.10"
+    },
+    "12": {
+      "value": "12px",
+      "usage": "기본 치수 primitive.12"
+    },
+    "14": {
+      "value": "14px",
+      "usage": "기본 치수 primitive.14"
+    },
+    "16": {
+      "value": "16px",
+      "usage": "기본 치수 primitive.16"
+    },
+    "18": {
+      "value": "18px",
+      "usage": "기본 치수 primitive.18"
+    },
+    "20": {
+      "value": "20px",
+      "usage": "기본 치수 primitive.20"
+    },
+    "24": {
+      "value": "24px",
+      "usage": "기본 치수 primitive.24"
+    },
+    "28": {
+      "value": "28px",
+      "usage": "기본 치수 primitive.28"
+    },
+    "32": {
+      "value": "32px",
+      "usage": "기본 치수 primitive.32"
+    },
+    "36": {
+      "value": "36px",
+      "usage": "기본 치수 primitive.36"
+    },
+    "40": {
+      "value": "40px",
+      "usage": "기본 치수 primitive.40"
+    },
+    "48": {
+      "value": "48px",
+      "usage": "기본 치수 primitive.48"
+    },
+    "56": {
+      "value": "56px",
+      "usage": "기본 치수 primitive.56"
+    },
+    "64": {
+      "value": "64px",
+      "usage": "기본 치수 primitive.64"
+    },
+    "72": {
+      "value": "72px",
+      "usage": "기본 치수 primitive.72"
+    },
+    "80": {
+      "value": "80px",
+      "usage": "기본 치수 primitive.80"
+    },
+    "9999": {
+      "value": "9999px",
+      "usage": "기본 치수 primitive.9999"
+    }
+  },
+  "dimension": {
+    "12": {
+      "value": "12px",
+      "usage": "크기 dimension.12"
+    },
+    "14": {
+      "value": "14px",
+      "usage": "크기 dimension.14"
+    },
+    "16": {
+      "value": "16px",
+      "usage": "크기 dimension.16"
+    },
+    "18": {
+      "value": "18px",
+      "usage": "크기 dimension.18"
+    },
+    "20": {
+      "value": "20px",
+      "usage": "크기 dimension.20"
+    },
+    "24": {
+      "value": "24px",
+      "usage": "크기 dimension.24"
+    },
+    "28": {
+      "value": "28px",
+      "usage": "크기 dimension.28"
+    },
+    "32": {
+      "value": "32px",
+      "usage": "크기 dimension.32"
+    },
+    "36": {
+      "value": "36px",
+      "usage": "크기 dimension.36"
+    },
+    "40": {
+      "value": "40px",
+      "usage": "크기 dimension.40"
+    },
+    "48": {
+      "value": "48px",
+      "usage": "크기 dimension.48"
+    },
+    "56": {
+      "value": "56px",
+      "usage": "크기 dimension.56"
+    },
+    "64": {
+      "value": "64px",
+      "usage": "크기 dimension.64"
+    }
+  },
+  "opacity": {
+    "0": {
+      "value": 0,
+      "usage": "투명도 opacity.0"
+    },
+    "5": {
+      "value": 0.05,
+      "usage": "투명도 opacity.5"
+    },
+    "8": {
+      "value": 0.08,
+      "usage": "투명도 opacity.8"
+    },
+    "12": {
+      "value": 0.12,
+      "usage": "투명도 opacity.12"
+    },
+    "16": {
+      "value": 0.16,
+      "usage": "투명도 opacity.16"
+    },
+    "22": {
+      "value": 0.22,
+      "usage": "투명도 opacity.22"
+    },
+    "28": {
+      "value": 0.28,
+      "usage": "투명도 opacity.28"
+    },
+    "35": {
+      "value": 0.35,
+      "usage": "투명도 opacity.35"
+    },
+    "43": {
+      "value": 0.43,
+      "usage": "투명도 opacity.43"
+    },
+    "52": {
+      "value": 0.52,
+      "usage": "투명도 opacity.52"
+    },
+    "61": {
+      "value": 0.61,
+      "usage": "투명도 opacity.61"
+    },
+    "74": {
+      "value": 0.74,
+      "usage": "투명도 opacity.74"
+    },
+    "88": {
+      "value": 0.88,
+      "usage": "투명도 opacity.88"
+    },
+    "97": {
+      "value": 0.97,
+      "usage": "투명도 opacity.97"
+    },
+    "100": {
+      "value": 1,
+      "usage": "투명도 opacity.100"
+    }
+  },
+  "breakpoint": {
+    "xl": {
+      "value": "1600px",
+      "usage": "반응형 분기점 xl"
+    },
+    "lg": {
+      "value": "1200px",
+      "usage": "반응형 분기점 lg"
+    },
+    "md": {
+      "value": "992px",
+      "usage": "반응형 분기점 md"
+    },
+    "sm": {
+      "value": "768px",
+      "usage": "반응형 분기점 sm"
+    },
+    "xs": {
+      "value": "0px",
+      "usage": "반응형 분기점 xs"
+    }
+  },
+  "zIndex": {
+    "modal": {
+      "value": 1300,
+      "usage": "modal의 z-index"
+    }
+  },
+  "platform": {
+    "ios-navigation": {
+      "light": "background-color: #ffffffE0; backdrop-filter: blur(32px);",
+      "dark": "background-color: #212225E0; backdrop-filter: blur(32px);",
+      "usage": "iOS 내비게이션 배경 CSS (배경색 + blur)"
+    }
+  }
+}

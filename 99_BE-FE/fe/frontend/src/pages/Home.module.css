@@ -1,0 +1,214 @@
+/* ---- 소개 ---- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-24);
+}
+
+.heroTitle {
+  color: var(--color-foreground-neutral-strong);
+}
+
+.heroDesc {
+  max-width: 40rem;
+  color: var(--color-foreground-neutral-secondary);
+}
+
+/* ---- 바로가기 ---- */
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-20);
+  margin-bottom: var(--spacing-40);
+}
+
+.shortcutLink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  height: 100%;
+  padding: var(--spacing-24);
+  border-radius: inherit;
+}
+
+.shortcutTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-12);
+}
+
+.shortcutIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dimension-48);
+  height: var(--dimension-48);
+  border-radius: var(--radius-12);
+}
+
+.shortcutIcon.brand {
+  background: var(--color-surface-brand-subtle);
+  color: var(--color-foreground-brand-primary);
+}
+
+.shortcutIcon.positive {
+  background: var(--color-surface-positive-primary);
+  color: var(--color-foreground-positive-primary);
+}
+
+.shortcutIcon.cautionary {
+  background: var(--color-surface-cautionary-primary);
+  color: var(--color-foreground-cautionary-primary);
+}
+
+.shortcutTitle {
+  color: var(--color-foreground-neutral-strong);
+}
+
+.shortcutDesc {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.shortcutCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--spacing-20);
+}
+
+.shortcutCta.brand {
+  color: var(--color-foreground-brand-primary);
+}
+
+.shortcutCta.positive {
+  color: var(--color-foreground-positive-primary);
+}
+
+.shortcutCta.cautionary {
+  color: var(--color-foreground-cautionary-primary);
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dimension-28);
+  height: var(--dimension-28);
+  border-radius: var(--radius-50pct);
+  background: var(--color-surface-neutral-secondary);
+  transition: transform 0.15s;
+}
+
+.shortcutLink:hover .arrow {
+  transform: translateX(var(--spacing-2));
+}
+
+/* ---- 아래 두 칸 ---- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--spacing-24);
+  align-items: start;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-16);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  color: var(--color-foreground-neutral-strong);
+}
+
+.sectionTitle::before {
+  content: '';
+  width: var(--primitive-4);
+  height: var(--dimension-20);
+  border-radius: var(--radius-999);
+  background: var(--color-surface-brand-primary);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--color-foreground-brand-primary);
+  flex-shrink: 0;
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+.feedbackList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.feedbackSkeleton {
+  height: 12rem;
+  border-radius: var(--radius-16);
+  background: var(--color-surface-neutral-secondary);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: var(--opacity-52);
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.tip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  background: var(--color-surface-neutral-tertiary);
+}
+
+.tipTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  color: var(--color-foreground-neutral-strong);
+}
+
+.tipTitle svg {
+  color: var(--color-foreground-cautionary-primary);
+}
+
+.tipText {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.tipText strong {
+  color: var(--color-foreground-neutral-primary);
+}
+
+@media (max-width: 991px) {
+  .shortcuts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

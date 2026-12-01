@@ -1,0 +1,180 @@
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-16) var(--spacing-20);
+  border: 1px solid var(--color-line-neutral-secondary);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-neutral-primary);
+}
+
+.correct {
+  border-color: var(--color-line-positive-primary);
+}
+
+.wrong {
+  border-color: var(--color-line-negative-primary);
+}
+
+.head {
+  display: flex;
+  gap: var(--spacing-10);
+}
+
+.number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--dimension-28);
+  height: var(--dimension-28);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-brand-primary);
+  color: var(--color-static-white);
+}
+
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+.type {
+  color: var(--color-foreground-brand-primary);
+}
+
+.question {
+  color: var(--color-foreground-neutral-strong);
+}
+
+/* ---- 답 입력 ---- */
+
+.form {
+  display: flex;
+  gap: var(--spacing-8);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: var(--dimension-40);
+  padding: 0 var(--spacing-14);
+  border: 1px solid var(--color-line-neutral-secondary);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-neutral-tertiary);
+  color: var(--color-foreground-neutral-primary);
+}
+
+.input::placeholder {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-line-brand-strong);
+  background: var(--color-surface-neutral-primary);
+  box-shadow: 0 0 0 var(--primitive-4) var(--color-line-brand-focus);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-line-negative-primary);
+}
+
+/* ---- 결과 ---- */
+
+.submitted {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-8) var(--spacing-8) var(--spacing-14);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-neutral-tertiary);
+}
+
+.submittedText {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.correct .submittedText strong,
+.correct .submittedIcon {
+  color: var(--color-foreground-positive-primary);
+}
+
+.wrong .submittedText strong,
+.wrong .submittedIcon {
+  color: var(--color-foreground-negative-primary);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  padding: var(--spacing-12) var(--spacing-14);
+  border-radius: var(--radius-12);
+}
+
+.correct .result {
+  background: var(--color-surface-positive-primary);
+}
+
+.wrong .result {
+  background: var(--color-surface-negative-primary);
+}
+
+.resultTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-6);
+}
+
+.correct .resultTitle {
+  color: var(--color-foreground-positive-primary);
+}
+
+.wrong .resultTitle {
+  color: var(--color-foreground-negative-strong);
+}
+
+.gradeBy {
+  margin-left: auto;
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.feedback {
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.answer {
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.answer strong {
+  color: var(--color-foreground-neutral-strong);
+}
+
+.compact .form {
+  flex-direction: column;
+}
+
+/* 세로로 쌓을 때는 flex: 1 이 높이를 줄이므로 끈다 */
+.compact .input {
+  flex: none;
+}
+
+.compact .submitted {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 767px) {
+  .form {
+    flex-direction: column;
+  }
+
+  .input {
+    flex: none;
+  }
+}

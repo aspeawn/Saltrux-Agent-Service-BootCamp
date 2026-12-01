@@ -1,0 +1,53 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-64) var(--spacing-24);
+  text-align: center;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dimension-56);
+  height: var(--dimension-56);
+  margin-bottom: var(--spacing-8);
+  border-radius: var(--radius-50pct);
+  background: var(--color-surface-neutral-secondary);
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.errorIcon {
+  background: var(--color-surface-negative-primary);
+  color: var(--color-foreground-negative-primary);
+}
+
+.title {
+  color: var(--color-foreground-neutral-primary);
+}
+
+.desc {
+  color: var(--color-foreground-neutral-tertiary);
+  max-width: 28rem;
+}
+
+.action {
+  margin-top: var(--spacing-12);
+}
+
+.spinner {
+  width: var(--dimension-28);
+  height: var(--dimension-28);
+  border: 3px solid var(--color-line-neutral-secondary);
+  border-top-color: var(--color-foreground-brand-primary);
+  border-radius: var(--radius-50pct);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

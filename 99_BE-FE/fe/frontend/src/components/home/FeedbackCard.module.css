@@ -1,0 +1,114 @@
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+  padding: var(--spacing-20) var(--spacing-24);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-wrap: wrap;
+}
+
+.when {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.title {
+  color: var(--color-foreground-neutral-strong);
+}
+
+.title a:hover {
+  color: var(--color-foreground-brand-primary);
+}
+
+.quote {
+  display: flex;
+  gap: var(--spacing-10);
+  margin: var(--spacing-4) 0 0;
+  padding: var(--spacing-14) var(--spacing-16);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-neutral-tertiary);
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--dimension-32);
+  height: var(--dimension-32);
+  border-radius: var(--radius-50pct);
+  background: var(--color-surface-brand-primary);
+  color: var(--color-static-white);
+}
+
+.quoteBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+.author {
+  color: var(--color-foreground-neutral-primary);
+}
+
+.text {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.quoteSkeleton {
+  height: 4.25rem;
+  margin-top: var(--spacing-4);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-neutral-secondary);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: var(--opacity-52);
+  }
+}
+
+.empty {
+  padding: var(--spacing-12) var(--spacing-16);
+  border-radius: var(--radius-12);
+  border: 1px dashed var(--color-line-neutral-secondary);
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.error {
+  color: var(--color-foreground-negative-strong);
+}
+
+.retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-foreground-brand-primary);
+  text-decoration: underline;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-4);
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-foreground-neutral-tertiary);
+}

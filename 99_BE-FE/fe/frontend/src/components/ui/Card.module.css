@@ -1,0 +1,33 @@
+.card {
+  background: var(--color-surface-neutral-primary);
+  border: 1px solid var(--color-line-neutral-secondary);
+  border-radius: var(--radius-16);
+}
+
+.none {
+  padding: 0;
+}
+
+.sm {
+  padding: var(--spacing-16);
+}
+
+.md {
+  padding: var(--spacing-24);
+}
+
+.lg {
+  padding: var(--spacing-32);
+}
+
+.interactive {
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.interactive:hover,
+.interactive:focus-within {
+  border-color: var(--color-line-brand-primary);
+  box-shadow: var(--shadow-normal-small);
+}

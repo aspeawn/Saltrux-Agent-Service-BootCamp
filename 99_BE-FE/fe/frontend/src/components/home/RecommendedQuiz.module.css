@@ -1,0 +1,91 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  color: var(--color-foreground-neutral-strong);
+}
+
+.title svg {
+  color: var(--color-foreground-brand-primary);
+}
+
+.source {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-6);
+  padding: var(--spacing-12) var(--spacing-14);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-neutral-tertiary);
+}
+
+.sourceTitle {
+  color: var(--color-foreground-neutral-primary);
+}
+
+.sourceTitle:hover {
+  color: var(--color-foreground-brand-primary);
+  text-decoration: underline;
+}
+
+.reason {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.quiz {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+}
+
+.skeleton span {
+  height: var(--dimension-16);
+  border-radius: var(--radius-6);
+  background: var(--color-surface-neutral-secondary);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton span:first-child {
+  height: var(--dimension-48);
+}
+
+.skeleton span:last-child {
+  width: 60%;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: var(--opacity-52);
+  }
+}
