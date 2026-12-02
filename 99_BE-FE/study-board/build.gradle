@@ -33,8 +33,12 @@ dependencyManagement {
 
 dependencies {
     
-    implementation 'org.springframework.security:spring-security-crypto'
-    
+//    implementation 'org.springframework.security:spring-security-crypto'
+    // Spring Security 모듈 추가
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    testImplementation 'org.springframework.security:spring-security-test'
+
+
     implementation 'org.springframework.ai:spring-ai-starter-model-openai'
 
 
