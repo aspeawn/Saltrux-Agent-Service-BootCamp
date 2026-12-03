@@ -5,11 +5,16 @@ import com.bear.studyboard.comment.dto.CreateCommentRequestDTO;
 import com.bear.studyboard.comment.service.CommentService;
 import com.bear.studyboard.common.dto.ApiResponse;
 import com.bear.studyboard.common.dto.PageResponseDTO;
+import com.bear.studyboard.common.security.userdetails.CustomUserDetails;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -19,6 +24,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.security.Principal;
+
+@Slf4j
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
@@ -29,10 +37,19 @@ public class CommentController {
     @PostMapping("/posts/{postId}/comments")
     public ResponseEntity<ApiResponse<CommentResponseDTO>> createComment(
             @PathVariable long postId,
-            @RequestBody CreateCommentRequestDTO request
+            @RequestBody CreateCommentRequestDTO request,
+            @AuthenticationPrincipal CustomUserDetails user, // 사용자 객체 UserDetails -> 보편적으로 많이 사용됨
+            Authentication authentication,   // 인증 객체 -> 코드가 조금 길어짐
+            Principal principal            // username만 필요할 때 -> 너무 한정적인 접근임
     ) {
+        CustomUserDetails customUserDetails = (CustomUserDetails) authentication.getPrincipal();
+        String username = principal.getName();
 
-        CommentResponseDTO comment = commentService.createComment(postId, request);
+        Authentication authentication1 = SecurityContextHolder.getContext().getAuthentication();
+        CustomUserDetails customUserDetails1 = (CustomUserDetails) authentication.getPrincipal();
+
+        log.info("요청을 보낸 사람 : {}", user.getEmail());
+        CommentResponseDTO comment = commentService.createComment(postId, request, user.getMemberId());
 
         HttpStatus status = HttpStatus.CREATED;
         ApiResponse<CommentResponseDTO> response = ApiResponse.of(status, "댓글을 등록했습니다.", comment);

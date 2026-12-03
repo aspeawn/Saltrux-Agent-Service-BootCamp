@@ -30,14 +30,14 @@ public class CommentService {
     private final StudyPostService studyPostService;
 
     @Transactional
-    public CommentResponseDTO createComment(long postId, CreateCommentRequestDTO request) {
-        if (request == null || request.getAuthorId() == null) {
-            throw new BusinessException(ErrorCode.INVALID_INPUT, "작성자 ID를 입력해주세요.");
-        }
+    public CommentResponseDTO createComment(long postId, CreateCommentRequestDTO request, long authorId) {
+//        if (request == null ){
+//            throw new BusinessException(ErrorCode.INVALID_INPUT, "작성자 ID를 입력해주세요.");
+//        }
 
         String body = requireValidBody(request.getBody());
         StudyPost post = studyPostService.findRequiredPost(postId);
-        Member author = memberRepository.findById(request.getAuthorId())
+        Member author = memberRepository.findById(authorId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
 
         Comment comment = new Comment(post, author, body, LocalDateTime.now());

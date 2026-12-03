@@ -1,0 +1,82 @@
+### 1. 회원가입 (이미 있으면 409, 그대로 2번으로)
+POST http://localhost:8080/api/members
+Content-Type: application/json
+
+{
+  "email": "jwt02@test.com",
+  "nickname": "jwt학생2",
+  "password": "user1234"
+}
+
+### 2. 관리자 로그인 → accessToken 발급 (응답의 토큰을 아래 변수에 자동 저장)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jwt02@test.com",
+  "password": "user1234"
+}
+
+> {%
+    client.global.set("accessToken", response.body.data.accessToken);
+%}
+
+### 3. 토큰 검증 → 200 (DB 조회 없이 토큰에서 꺼낸 정보)
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAyQHRlc3QuY29tIiwiaWF0IjoxNzk2Mjc4NzQxLCJleHAiOjE3OTYyNzg4MDF9.pCt_85Bbn0VcgltxzEsnEBhjWgSV3JUtmY2VG2O_Sr4
+
+
+### 3. 토큰 검증
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer {{accessToken}}
+
+> {%
+    const auth = response.headers.valueOf("Authorization");
+    if (auth) {
+        client.global.set("accessToken", auth.replace("Bearer ", ""));
+        client.log("토큰 갱신됨: ..." + auth.slice(-6));
+    }
+%}
+
+### 4. 헤더 없이 → 401 INVALID_TOKEN
+GET http://localhost:8080/api/auth/me
+
+// User 토큰
+// eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI2Iiwicm9sZSI6IlJPTEVfVVNFUiIsImVtYWlsIjoiand0MDFAdGVzdC5jb20iLCJpYXQiOjE3OTYyNzYzNTQsImV4cCI6MTc5NjI3OTk1NH0.Rn9VXiPesNvfMeArCKTUooWYRByI3KcZqgR-uFMTd4U
+// admin 토큰
+// eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAyQHRlc3QuY29tIiwiaWF0IjoxNzk2Mjc2NzMwLCJleHAiOjE3OTYyODAzMzB9.NgHBMuj_vTuHexV6thvCQVndFjbVoRAPGxsFELJbfwM
+### 퀴즈 생성 -> USER권한으로 요청을 보냈을 때 403이뜸
+POST http://localhost:8080/api/posts/1/quizzes
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAyQHRlc3QuY29tIiwiaWF0IjoxNzk2Mjc4MTY3LCJleHAiOjE3OTYyNzgyMjd9.v9_3KcVPR55_GmdotMHoqyptIQLCFi6k8w5wnuuEy98
+
+### 퀴즈 생성 -> ADMIN 권한(Member_role = ADMIN)으로 요청을 보냈을 때 201
+POST http://localhost:8080/api/posts/1/quizzes
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAyQHRlc3QuY29tIiwiaWF0IjoxNzk2Mjc4NzQxLCJleHAiOjE3OTYyNzg4MDF9.pCt_85Bbn0VcgltxzEsnEBhjWgSV3JUtmY2VG2O_Sr4
+
+
+### USER를 ADMIN으로 위조했을 때
+POST http://localhost:8080/api/posts/1/quizzes
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI2Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAxQHRlc3QuY29tIiwiaWF0IjoxNzk2Mjc2MzU0LCJleHAiOjE3OTYyNzk5NTR9.iFs4JKitwVyWR1GBKeo7EbwyIZhzX5AX6z77F85IHfE
+
+
+### 게시글 작성하기
+POST http://localhost:8080/api/posts
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "title": "테스트용 글",
+  "content": "테스트",
+  "categoryId": 1
+}
+
+
+### 코멘트 작성하기
+POST http://localhost:8080/api/posts/1/comments
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "body": "테스트 댓글입니다."
+}
+

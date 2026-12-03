@@ -52,15 +52,15 @@ public class StudyPostService {
     }
 
     @Transactional
-    public PostDetailResponseDTO createPost(CreatePostRequestDTO request) {
-        if (request == null || request.getAuthorId() == null || request.getCategoryId() == null) {
+    public PostDetailResponseDTO createPost(CreatePostRequestDTO request, long authorId) {
+        if (request == null || request.getCategoryId() == null) {
             throw new BusinessException(ErrorCode.INVALID_INPUT, "작성자와 카테고리를 입력해주세요.");
         }
 
         String title = requireValidTitle(request.getTitle());
         String content = requireValidContent(request.getContent());
         String referenceUrl = validateReferenceUrl(request.getReferenceUrl());
-        Member author = findRequiredMember(request.getAuthorId());
+        Member author = findRequiredMember(authorId);   // Client에서 전달 된 것이 아니라, JWT에서 만든 인증 객체
         Category category = findRequiredCategory(request.getCategoryId());
 
         StudyPost post = new StudyPost(
