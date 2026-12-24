@@ -12,3 +12,4 @@
 
 **/application.yaml
 **/.env
+**/__pycache__
