@@ -1,0 +1,502 @@
+[
+  {
+    "menuCode": 1,
+    "menuName": "열무김치라떼",
+    "menuPrice": 4500,
+    "categoryName": "커피",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "에스프레소와 우유에 잘 익은 열무김치 국물을 더한 라떼다. 새콤한 맛과 고소한 맛이 번갈아 느껴진다.",
+    "menuIngredients": "에스프레소, 우유, 열무김치 국물, 설탕",
+    "allergens": [
+      "우유",
+      "새우"
+    ]
+  },
+  {
+    "menuCode": 2,
+    "menuName": "우럭스무디",
+    "menuPrice": 5000,
+    "categoryName": "기타",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "구운 우럭살을 플레인 요거트, 얼음과 함께 갈아 만든 스무디다. 차갑고 짭조름하다.",
+    "menuIngredients": "우럭, 플레인 요거트, 얼음, 꿀",
+    "allergens": [
+      "우유"
+    ]
+  },
+  {
+    "menuCode": 3,
+    "menuName": "생갈치쉐이크",
+    "menuPrice": 6000,
+    "categoryName": "기타",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "생갈치와 바닐라 아이스크림을 함께 갈아 만든 쉐이크다. 달콤하고 시원하지만 바다 향이 강하다.",
+    "menuIngredients": "갈치, 바닐라 아이스크림, 우유, 얼음",
+    "allergens": [
+      "우유"
+    ]
+  },
+  {
+    "menuCode": 4,
+    "menuName": "갈릭미역파르페",
+    "menuPrice": 7000,
+    "categoryName": "기타",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "달콤한 생크림 사이에 마늘 칩과 미역 줄기를 층층이 쌓은 차가운 파르페다.",
+    "menuIngredients": "생크림, 마늘 칩, 미역 줄기, 그래놀라, 꿀",
+    "allergens": [
+      "우유",
+      "밀"
+    ]
+  },
+  {
+    "menuCode": 5,
+    "menuName": "앙버터김치찜",
+    "menuPrice": 13000,
+    "categoryName": "한식",
+    "parentCategoryName": "식사",
+    "orderableStatus": "N",
+    "menuDescription": "돼지고기 김치찜 위에 팥앙금과 버터를 올렸다. 매콤하고 달콤하며 따뜻하게 먹는 메뉴다.",
+    "menuIngredients": "묵은지, 돼지고기 목살, 팥앙금, 버터, 두부",
+    "allergens": [
+      "돼지고기",
+      "우유",
+      "대두",
+      "새우"
+    ]
+  },
+  {
+    "menuCode": 6,
+    "menuName": "생마늘샐러드",
+    "menuPrice": 12000,
+    "categoryName": "한식",
+    "parentCategoryName": "식사",
+    "orderableStatus": "Y",
+    "menuDescription": "통 생마늘을 듬뿍 올린 채소 샐러드에 간장 드레싱을 곁들였다. 알싸하고 상큼하다.",
+    "menuIngredients": "생마늘, 양상추, 방울토마토, 간장 드레싱, 참깨",
+    "allergens": [
+      "토마토",
+      "대두",
+      "밀"
+    ]
+  },
+  {
+    "menuCode": 7,
+    "menuName": "민트미역국",
+    "menuPrice": 15000,
+    "categoryName": "한식",
+    "parentCategoryName": "식사",
+    "orderableStatus": "Y",
+    "menuDescription": "쇠고기 미역국에 민트 잎을 띄워 향을 더했다. 따뜻하고 뒷맛이 개운하다.",
+    "menuIngredients": "미역, 쇠고기 양지, 국간장, 민트 잎, 참기름",
+    "allergens": [
+      "쇠고기",
+      "대두",
+      "밀"
+    ]
+  },
+  {
+    "menuCode": 8,
+    "menuName": "한우딸기국밥",
+    "menuPrice": 20000,
+    "categoryName": "한식",
+    "parentCategoryName": "식사",
+    "orderableStatus": "Y",
+    "menuDescription": "한우 사골 국물로 끓인 국밥 위에 생딸기를 얹었다. 뜨거운 국물과 새콤달콤한 딸기를 함께 먹는다.",
+    "menuIngredients": "한우 사골, 한우 양지, 밥, 생딸기, 대파",
+    "allergens": [
+      "쇠고기"
+    ]
+  },
+  {
+    "menuCode": 9,
+    "menuName": "홍어마카롱",
+    "menuPrice": 9000,
+    "categoryName": "서양",
+    "parentCategoryName": "디저트",
+    "orderableStatus": "Y",
+    "menuDescription": "삭힌 홍어를 넣은 크림을 채운 마카롱이다. 겉은 달콤하고 속은 톡 쏘는 맛이 난다.",
+    "menuIngredients": "아몬드 가루, 달걀흰자, 설탕, 홍어, 버터크림",
+    "allergens": [
+      "알류",
+      "우유"
+    ]
+  },
+  {
+    "menuCode": 10,
+    "menuName": "코다리마늘빵",
+    "menuPrice": 7000,
+    "categoryName": "서양",
+    "parentCategoryName": "디저트",
+    "orderableStatus": "N",
+    "menuDescription": "마늘버터를 바른 바게트 사이에 매콤한 코다리조림을 넣었다. 따뜻할 때 먹어야 맛있다.",
+    "menuIngredients": "바게트, 마늘버터, 코다리, 고추장",
+    "allergens": [
+      "밀",
+      "우유",
+      "대두"
+    ]
+  },
+  {
+    "menuCode": 11,
+    "menuName": "정어리빙수",
+    "menuPrice": 10000,
+    "categoryName": "기타",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "우유 얼음 위에 정어리 조림과 팥, 연유를 올린 빙수다. 아주 시원하고 달콤짭짤하다.",
+    "menuIngredients": "우유 얼음, 정어리, 팥, 연유, 떡",
+    "allergens": [
+      "우유"
+    ]
+  },
+  {
+    "menuCode": 12,
+    "menuName": "날치알스크류바",
+    "menuPrice": 2000,
+    "categoryName": "기타",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "딸기 맛 얼음과자에 날치알을 박아 넣어 씹을 때마다 톡톡 터진다. 가장 저렴한 메뉴다.",
+    "menuIngredients": "딸기 시럽, 얼음, 날치알",
+    "allergens": []
+  },
+  {
+    "menuCode": 13,
+    "menuName": "직화구이젤라또",
+    "menuPrice": 8000,
+    "categoryName": "서양",
+    "parentCategoryName": "디저트",
+    "orderableStatus": "Y",
+    "menuDescription": "바닐라 젤라또의 겉면을 토치로 그을려 불향을 입혔다. 차갑지만 스모키한 향이 난다.",
+    "menuIngredients": "우유, 생크림, 바닐라, 설탕, 달걀노른자",
+    "allergens": [
+      "우유",
+      "알류"
+    ]
+  },
+  {
+    "menuCode": 14,
+    "menuName": "과메기커틀릿",
+    "menuPrice": 13000,
+    "categoryName": "일식",
+    "parentCategoryName": "식사",
+    "orderableStatus": "Y",
+    "menuDescription": "과메기에 빵가루를 입혀 돈가스처럼 튀겼다. 바삭하고 고소하며 소스가 새콤하다.",
+    "menuIngredients": "과메기(꽁치), 빵가루, 밀가루, 달걀, 돈가스 소스",
+    "allergens": [
+      "밀",
+      "알류",
+      "대두",
+      "토마토"
+    ]
+  },
+  {
+    "menuCode": 15,
+    "menuName": "죽방멸치튀김우동",
+    "menuPrice": 11000,
+    "categoryName": "일식",
+    "parentCategoryName": "식사",
+    "orderableStatus": "N",
+    "menuDescription": "죽방멸치를 통째로 튀겨 따뜻한 우동 위에 올렸다. 국물이 진하고 짭짤하다.",
+    "menuIngredients": "우동면, 죽방멸치, 튀김옷, 가쓰오 육수, 쪽파",
+    "allergens": [
+      "밀",
+      "대두"
+    ]
+  },
+  {
+    "menuCode": 16,
+    "menuName": "흑마늘아메리카노",
+    "menuPrice": 9000,
+    "categoryName": "커피",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "아메리카노에 흑마늘 청을 넣었다. 쌉싸름한 커피 맛 뒤에 은은한 단맛이 남는다.",
+    "menuIngredients": "에스프레소, 흑마늘 청, 물",
+    "allergens": []
+  },
+  {
+    "menuCode": 17,
+    "menuName": "아이스가리비관자육수",
+    "menuPrice": 6000,
+    "categoryName": "기타",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "가리비 관자로 우려낸 육수를 차갑게 식혀 얼음과 함께 낸다. 시원하고 감칠맛이 깊다.",
+    "menuIngredients": "가리비 관자, 다시마, 무, 얼음",
+    "allergens": [
+      "조개류"
+    ]
+  },
+  {
+    "menuCode": 18,
+    "menuName": "붕어빵초밥",
+    "menuPrice": 35000,
+    "categoryName": "일식",
+    "parentCategoryName": "식사",
+    "orderableStatus": "Y",
+    "menuDescription": "붕어빵 틀에 초밥을 넣고 구웠다. 팥 대신 연어와 새우가 들어 있는 가장 비싼 메뉴다.",
+    "menuIngredients": "초밥, 연어, 새우, 붕어빵 반죽, 팥",
+    "allergens": [
+      "새우",
+      "밀",
+      "알류",
+      "우유"
+    ]
+  },
+  {
+    "menuCode": 19,
+    "menuName": "까나리코코넛쥬스",
+    "menuPrice": 9000,
+    "categoryName": "쥬스",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "코코넛 워터에 까나리액젓을 한 스푼 넣었다. 달고 짜고 시원하다.",
+    "menuIngredients": "코코넛 워터, 까나리액젓, 라임",
+    "allergens": []
+  },
+  {
+    "menuCode": 20,
+    "menuName": "마라깐쇼한라봉",
+    "menuPrice": 22000,
+    "categoryName": "중식",
+    "parentCategoryName": "식사",
+    "orderableStatus": "N",
+    "menuDescription": "한라봉과 새우를 마라 깐쇼 소스에 볶았다. 혀가 얼얼하게 맵고 새콤하다.",
+    "menuIngredients": "한라봉, 새우, 마라 소스, 케첩, 전분",
+    "allergens": [
+      "새우",
+      "토마토",
+      "대두",
+      "밀"
+    ]
+  },
+  {
+    "menuCode": 21,
+    "menuName": "돌미나리백설기",
+    "menuPrice": 5000,
+    "categoryName": "동양",
+    "parentCategoryName": "디저트",
+    "orderableStatus": "Y",
+    "menuDescription": "쌀가루에 돌미나리를 섞어 쪄낸 백설기다. 향긋하고 담백하다.",
+    "menuIngredients": "쌀가루, 돌미나리, 설탕",
+    "allergens": []
+  },
+  {
+    "menuCode": 22,
+    "menuName": "우주정복 마카롱",
+    "menuPrice": 5000,
+    "categoryName": "서양",
+    "parentCategoryName": "디저트",
+    "orderableStatus": "Y",
+    "menuDescription": "보랏빛 꼬끄에 블루베리 크림을 채운 마카롱이다. 새콤달콤하다.",
+    "menuIngredients": "아몬드 가루, 달걀흰자, 설탕, 블루베리, 버터크림",
+    "allergens": [
+      "알류",
+      "우유"
+    ]
+  },
+  {
+    "menuCode": 23,
+    "menuName": "초콜릿 피자",
+    "menuPrice": 8000,
+    "categoryName": "퓨전",
+    "parentCategoryName": "식사",
+    "orderableStatus": "Y",
+    "menuDescription": "피자 도우 위에 다크 초콜릿, 마시멜로, 바나나, 호두를 올려 구웠다. 따뜻하고 아주 달다.",
+    "menuIngredients": "피자 도우, 다크 초콜릿, 마시멜로, 바나나, 호두",
+    "allergens": [
+      "밀",
+      "우유",
+      "호두"
+    ]
+  },
+  {
+    "menuCode": 24,
+    "menuName": "모험가의 미트볼",
+    "menuPrice": 15000,
+    "categoryName": "한식",
+    "parentCategoryName": "식사",
+    "orderableStatus": "Y",
+    "menuDescription": "쇠고기와 돼지고기를 섞은 미트볼을 매콤한 토마토 소스에 졸였다. 든든한 식사 메뉴다.",
+    "menuIngredients": "쇠고기, 돼지고기, 빵가루, 달걀, 토마토 소스",
+    "allergens": [
+      "쇠고기",
+      "돼지고기",
+      "밀",
+      "알류",
+      "토마토"
+    ]
+  },
+  {
+    "menuCode": 25,
+    "menuName": "바다의 속삭임 스무디",
+    "menuPrice": 6500,
+    "categoryName": "기타",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "파란 스피룰리나와 파인애플, 코코넛 밀크를 갈았다. 시원하고 상큼하다.",
+    "menuIngredients": "스피룰리나, 파인애플, 코코넛 밀크, 얼음",
+    "allergens": []
+  },
+  {
+    "menuCode": 26,
+    "menuName": "달빛 요정 케이크",
+    "menuPrice": 7500,
+    "categoryName": "서양",
+    "parentCategoryName": "디저트",
+    "orderableStatus": "Y",
+    "menuDescription": "레몬 크림과 복숭아 콤포트를 층층이 올린 시폰 케이크다. 부드럽고 상큼하다.",
+    "menuIngredients": "밀가루, 달걀, 레몬 크림, 복숭아, 생크림",
+    "allergens": [
+      "밀",
+      "알류",
+      "우유",
+      "복숭아"
+    ]
+  },
+  {
+    "menuCode": 27,
+    "menuName": "해적왕의 보물 상자",
+    "menuPrice": 12000,
+    "categoryName": "동양",
+    "parentCategoryName": "디저트",
+    "orderableStatus": "Y",
+    "menuDescription": "약과, 깨강정, 땅콩엿을 나무 상자에 담은 한과 모둠이다. 달고 고소하다.",
+    "menuIngredients": "약과, 깨강정, 땅콩엿, 잣, 조청",
+    "allergens": [
+      "밀",
+      "땅콩",
+      "잣"
+    ]
+  },
+  {
+    "menuCode": 28,
+    "menuName": "신비로운 유니콘 아이스크림",
+    "menuPrice": 5500,
+    "categoryName": "기타",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "딸기, 바닐라, 민트 세 가지 색 아이스크림 위에 무지개 스프링클을 뿌렸다. 달콤하고 시원하다.",
+    "menuIngredients": "우유, 생크림, 딸기, 민트, 스프링클",
+    "allergens": [
+      "우유"
+    ]
+  },
+  {
+    "menuCode": 29,
+    "menuName": "드래곤 숨결 핫소스",
+    "menuPrice": 3000,
+    "categoryName": "식사",
+    "parentCategoryName": "식사",
+    "orderableStatus": "Y",
+    "menuDescription": "청양고추와 하바네로로 만든 아주 매운 소스다. 다른 메뉴에 곁들여 먹는다.",
+    "menuIngredients": "청양고추, 하바네로, 식초, 마늘",
+    "allergens": []
+  },
+  {
+    "menuCode": 30,
+    "menuName": "불타는 치킨",
+    "menuPrice": 9900,
+    "categoryName": "식사",
+    "parentCategoryName": "식사",
+    "orderableStatus": "N",
+    "menuDescription": "드래곤 숨결 핫소스로 버무린 매운 닭강정에 땅콩 분태를 뿌렸다.",
+    "menuIngredients": "닭고기, 튀김가루, 핫소스, 물엿, 땅콩 분태",
+    "allergens": [
+      "닭고기",
+      "밀",
+      "땅콩"
+    ]
+  },
+  {
+    "menuCode": 31,
+    "menuName": "펭귄의 꿈 파르페",
+    "menuPrice": 8500,
+    "categoryName": "기타",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "그릭 요거트와 블루베리 위에 화이트 초콜릿 펭귄을 올린 파르페다. 차갑고 새콤달콤하다.",
+    "menuIngredients": "그릭 요거트, 블루베리, 그래놀라, 화이트 초콜릿",
+    "allergens": [
+      "우유",
+      "밀"
+    ]
+  },
+  {
+    "menuCode": 32,
+    "menuName": "외계인의 초록 젤리",
+    "menuPrice": 4200,
+    "categoryName": "동양",
+    "parentCategoryName": "디저트",
+    "orderableStatus": "Y",
+    "menuDescription": "말차와 청포도로 만든 탱글탱글한 젤리다. 가볍고 시원하다.",
+    "menuIngredients": "말차, 청포도, 한천, 설탕",
+    "allergens": []
+  },
+  {
+    "menuCode": 33,
+    "menuName": "마법사의 램버거",
+    "menuPrice": 11000,
+    "categoryName": "식사",
+    "parentCategoryName": "식사",
+    "orderableStatus": "Y",
+    "menuDescription": "양고기 패티에 체다 치즈와 토마토를 올린 버거다. 육즙이 많고 든든하다.",
+    "menuIngredients": "양고기 패티, 브리오슈 번, 체다 치즈, 토마토, 양파",
+    "allergens": [
+      "밀",
+      "우유",
+      "알류",
+      "토마토"
+    ]
+  },
+  {
+    "menuCode": 34,
+    "menuName": "귀신이 곡한 누룽지",
+    "menuPrice": 7000,
+    "categoryName": "중식",
+    "parentCategoryName": "식사",
+    "orderableStatus": "Y",
+    "menuDescription": "바삭한 누룽지 위에 뜨거운 해산물 소스를 부어 소리가 나는 누룽지탕이다.",
+    "menuIngredients": "누룽지, 오징어, 새우, 청경채, 굴소스",
+    "allergens": [
+      "오징어",
+      "새우",
+      "조개류",
+      "대두",
+      "밀"
+    ]
+  },
+  {
+    "menuCode": 35,
+    "menuName": "백년초 스무디",
+    "menuPrice": 5600,
+    "categoryName": "기타",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "백년초 열매로 만든 분홍빛 스무디다. 새콤하고 시원하다.",
+    "menuIngredients": "백년초, 요거트, 꿀, 얼음",
+    "allergens": [
+      "우유"
+    ]
+  },
+  {
+    "menuCode": 36,
+    "menuName": "초능력자의 에너지볼",
+    "menuPrice": 9500,
+    "categoryName": "음료",
+    "parentCategoryName": "음료",
+    "orderableStatus": "Y",
+    "menuDescription": "땅콩버터와 대추야자를 뭉친 에너지볼에 두유 한 잔을 곁들인 세트다.",
+    "menuIngredients": "땅콩버터, 대추야자, 귀리, 두유",
+    "allergens": [
+      "땅콩",
+      "대두"
+    ]
+  }
+]
