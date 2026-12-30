@@ -4,12 +4,14 @@ version = "1.0.0"
 description = "LangChain 기초와 RAG"
 requires-python = ">=3.14"
 dependencies = [
+    "hwp-hwpx-parser>=1.0.0",
     "ipykernel>=7.4.0",
     "langchain>=1.4.7",
     "langchain-chroma>=1.1.0",
     "langchain-openai>=1.7.3",
     "langchain-text-splitters>=1.1.3",
     "langsmith>=0.14.16",
+    "olefile>=0.47",
     "pypdf>=6.21.4",
     "python-dotenv>=1.2.4",
 ]
